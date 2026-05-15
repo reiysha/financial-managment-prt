@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FinManager PRO</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ============================================================
+       FINMANAGER PRO – Estilos completos (Temas + Componentes)
+       ============================================================ */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.5; font-size: 15px; }
+
+    body.cream { --bg-primary:#f4f0e0; --bg-card:#ffffff; --bg-elevated:#f1f5f9; --text-primary:#0f172a; --text-secondary:#334155; --text-muted:#64748b; --border:#e2e8f0; --accent:#3b82f6; --accent-light:#60a5fa; --shadow:0 1px 3px rgba(0,0,0,0.05); --shadow-md:0 4px 6px -1px rgba(0,0,0,0.05); --input-bg:#fff; --input-border:#cbd5e1; --btn-primary-bg:#3b82f6; --btn-primary-hover:#2563eb; }
+    body.dark { --bg-primary:#0f172a; --bg-card:#1e293b; --bg-elevated:#334155; --text-primary:#f1f5f9; --text-secondary:#cbd5e1; --text-muted:#94a3b8; --border:#334155; --accent:#60a5fa; --accent-light:#93c5fd; --shadow:0 1px 3px rgba(0,0,0,0.3); --shadow-md:0 4px 6px -1px rgba(0,0,0,0.3); --input-bg:#334155; --input-border:#475569; --btn-primary-bg:#3b82f6; --btn-primary-hover:#60a5fa; }
+    body.blue { --bg-primary:#eef2ff; --bg-card:#fff; --bg-elevated:#f8fafc; --text-primary:#1e3a8a; --text-secondary:#3b82f6; --text-muted:#64748b; --border:#cbd5e1; --accent:#3b82f6; --accent-light:#60a5fa; --shadow:0 1px 3px rgba(0,0,0,0.05); --shadow-md:0 4px 6px -1px rgba(0,0,0,0.05); --input-bg:#fff; --input-border:#cbd5e1; --btn-primary-bg:#3b82f6; --btn-primary-hover:#2563eb; }
+    body.cyan { --bg-primary:#ecfeff; --bg-card:#fff; --bg-elevated:#f0fdfa; --text-primary:#164e63; --text-secondary:#0891b2; --text-muted:#5b8b9e; --border:#cffafe; --accent:#06b6d4; --accent-light:#22d3ee; --shadow:0 1px 3px rgba(0,0,0,0.05); --shadow-md:0 4px 6px -1px rgba(0,0,0,0.05); --input-bg:#fff; --input-border:#cffafe; --btn-primary-bg:#06b6d4; --btn-primary-hover:#0891b2; }
+    body.purple { --bg-primary:#faf5ff; --bg-card:#fff; --bg-elevated:#f3e8ff; --text-primary:#4c1d95; --text-secondary:#8b5cf6; --text-muted:#9ca3af; --border:#e9d5ff; --accent:#8b5cf6; --accent-light:#a78bfa; --shadow:0 1px 3px rgba(0,0,0,0.05); --shadow-md:0 4px 6px -1px rgba(0,0,0,0.05); --input-bg:#fff; --input-border:#e9d5ff; --btn-primary-bg:#8b5cf6; --btn-primary-hover:#7c3aed; }
+
+    body { background: var(--bg-primary); color: var(--text-primary); }
+    .text-success { color: #10b981; font-weight: 600; }
+    .text-danger { color: #ef4444; font-weight: 600; }
+    .text-warning { color: #f59e0b; font-weight: 600; }
+    .text-muted { color: var(--text-muted); font-size: 0.8rem; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+    .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-primary); padding: 24px; animation: fadeIn .4s ease; }
+    .auth-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 36px 32px; width: 100%; max-width: 420px; box-shadow: var(--shadow-md); }
+    .auth-tabs { display: flex; gap: 4px; background: var(--bg-elevated); border-radius: 12px; padding: 4px; margin-bottom: 24px; }
+    .auth-tab { flex: 1; text-align: center; padding: 8px 12px; border-radius: 10px; font-size: .8rem; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all .2s; user-select: none; }
+    .auth-tab.active { background: var(--bg-card); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: var(--bg-card); border-right: 1px solid var(--border); position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; padding: 20px 0; z-index: 100; transition: transform 0.3s ease; }
+    .sidebar__logo { display: flex; align-items: center; gap: 10px; padding: 0 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .sidebar__logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 18px; }
+    .sidebar__logo-text { font-size: 1.1rem; font-weight: 700; background: linear-gradient(135deg, var(--text-primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sidebar__nav { display: flex; flex-direction: column; gap: 4px; padding: 0 12px; }
+    .sidebar__section-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); padding: 12px 12px 4px; }
+    .sidebar__link { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; color: var(--text-secondary); font-weight: 500; transition: all 0.2s; cursor: pointer; text-decoration: none; }
+    .sidebar__link:hover { background: var(--bg-elevated); color: var(--text-primary); transform: translateX(4px); }
+    .sidebar__link.active { background: var(--bg-elevated); color: var(--accent); border-left: 3px solid var(--accent); }
+    .sidebar__footer { padding: 20px; border-top: 1px solid var(--border); margin-top: 20px; }
+    .sidebar__user { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 6px; border-radius: 10px; }
+    .sidebar__user:hover { background: var(--bg-elevated); }
+    .sidebar__avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; background-size: cover; background-position: center; }
+    .topbar { position: fixed; top: 0; left: 260px; right: 0; height: 64px; background: var(--bg-card); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 90; }
+    .topbar__title { font-size: 1.2rem; font-weight: 600; background: linear-gradient(135deg, var(--text-primary), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .topbar__search { position: relative; width: 260px; }
+    .topbar__search-input { width: 100%; padding: 7px 14px 7px 36px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 40px; color: var(--text-primary); font-size: 0.8rem; }
+    .topbar__search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .topbar__actions { display: flex; gap: 10px; align-items: center; }
+    .main-content { margin-left: 260px; margin-top: 64px; padding: 24px; width: 100%; min-height: calc(100vh - 64px); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: all 0.2s; }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--accent-light); }
+    .stat-card__header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+    .stat-card__label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
+    .stat-card__icon { font-size: 1.8rem; opacity: 0.7; }
+    .stat-card__value { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); margin-bottom: 5px; display: block; }
+    .form-control { width: 100%; padding: 8px 12px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; color: var(--text-primary); font-size: 0.8rem; }
+    .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    select.form-control option { background: var(--bg-card); color: var(--text-primary); }
+    .btn { padding: 7px 16px; border-radius: 40px; font-weight: 600; font-size: 0.75rem; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .btn-primary { background: var(--btn-primary-bg); color: white; }
+    .btn-primary:hover { background: var(--btn-primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .btn-sm { padding: 3px 8px; font-size: 0.65rem; }
+    .table-wrapper { background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); overflow-x: auto; margin-bottom: 24px; }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .table th { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
+    .table tbody tr:hover td { background: var(--bg-elevated); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; animation: fadeIn .2s ease; }
+    .modal { background: var(--bg-card); border-radius: 24px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; animation: slideInRight .25s ease; }
+    .modal__header { padding: 20px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+    .modal__close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); }
+    .modal__close:hover { color: var(--text-primary); }
+    .modal__body { padding: 20px; }
+    .modal__footer { padding: 16px 20px 20px; display: flex; justify-content: flex-end; gap: 10px; }
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1100; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: var(--bg-card); border-radius: 12px; padding: 10px 16px; border-left: 3px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.1); animation: slideInRight .25s ease; font-size: 0.82rem; }
+    .toast--success { border-color: #10b981; }
+    .toast--danger { border-color: #ef4444; }
+    .toast--warning { border-color: #f59e0b; }
+    .theme-dropdown, .lang-dropdown { position: relative; }
+    .theme-toggle, .lang-toggle { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 40px; padding: 6px 14px; font-size: .75rem; font-weight: 600; cursor: pointer; color: var(--text-secondary); }
+    .theme-menu, .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 140px; box-shadow: var(--shadow-md); z-index: 200; display: none; }
+    .theme-option, .lang-option { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: .8rem; font-weight: 500; color: var(--text-secondary); }
+    .theme-option:hover, .lang-option:hover { background: var(--bg-elevated); }
+    .theme-color { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); }
+    .work-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+    .work-card__header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+    .work-card__title { font-weight: 700; font-size: 1rem; }
+    .work-card__company { color: var(--accent); font-weight: 600; }
+    .work-card__date { font-size: 0.75rem; color: var(--text-muted); }
+    .work-card__salary, .work-card__description { font-size: 0.75rem; margin-top: 4px; }
+    .mobile-menu-toggle { display: none; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .topbar, .main-content { margin-left: 0; }
+      .topbar__search { width: 140px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .mobile-menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body class="cream">
+  <div id="appRoot"></div>
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="modalContainer"></div>
+
+  <script>
+    (function() {
+      // ========================== CONFIGURACIÓN DE IDIOMA ==========================
+      const translations = {
+        es: {
+          appName: 'FinManager PRO', dashboard: 'Dashboard', transactions: 'Transacciones', cards: 'Tarjetas', invoices: 'Facturas', calendar: 'Agenda', budget: 'Presupuestos', goals: 'Metas', loans: 'Préstamos', categories: 'Categorías', workhistory: 'Historial laboral', backup: 'Backup', profile: 'Perfil', logout: 'Salir', login: 'Iniciar sesión', register: 'Registrarse', emailPhone: 'Email o teléfono', password: 'Contraseña', name: 'Nombre', lastname: 'Apellidos', email: 'Email', phone: 'Teléfono', companyName: 'Nombre de la empresa', profileType: 'Tipo de perfil', individual: 'Individual', business: 'Empresa', welcome: 'Bienvenido', loginError: 'Credenciales incorrectas', registerSuccess: 'Registro exitoso', save: 'Guardar', cancel: 'Cancelar', edit: 'Editar', delete: 'Eliminar', confirmDelete: '¿Eliminar?', all: 'Todas', type: 'Tipo', date: 'Fecha', actions: 'Acciones', clear: 'Limpiar', saveSuccess: 'Guardado', deleteSuccess: 'Eliminado', search: 'Buscar...', theme: 'Tema', language: 'Idioma', spanish: 'Español', english: 'Inglés', income: 'Ingresos', expenses: 'Gastos', net: 'Neto', category: 'Categoría', from: 'Desde', to: 'Hasta', newTransaction: 'Nueva transacción', editTransaction: 'Editar transacción', description: 'Descripción', amount: 'Monto', tag: 'Etiqueta', cardOptional: 'Tarjeta (opcional)', noCard: 'Sin tarjeta', newCard: 'Nueva Tarjeta', editCard: 'Editar tarjeta', cardName: 'Nombre/Tipo', bank: 'Entidad bancaria', cardType: 'Tipo', credit: 'Crédito', debit: 'Débito', cardNumber: 'Número (últimos 4 dígitos)', balance: 'Saldo actual', creditLimit: 'Límite de crédito', cutDate: 'Fecha de corte (día del mes)', paymentDate: 'Fecha de pago (día del mes)', colorOptional: 'Color (opcional)', cardsSummary: 'Resumen de tarjetas', totalBalance: 'Saldo total', totalCreditLimit: 'Límite crédito total', totalCreditDebt: 'Deuda crédito', newInvoice: 'Nueva Factura', editInvoice: 'Editar factura', invoiceNumber: 'Nº Factura', client: 'Cliente', amountInvoice: 'Importe', status: 'Estado', paid: 'Pagada', unpaid: 'No pagada', markAsPaid: 'Pagar', calendarTitle: 'Agenda Financiera', newEvent: 'Nuevo Evento', editEvent: 'Editar evento', eventTitle: 'Título', eventDate: 'Fecha', eventType: 'Tipo', reminder: 'Recordatorio', paymentEvent: 'Pago', meeting: 'Reunión', other: 'Otro', eventDescription: 'Descripción', eventColor: 'Color', autoEvent: 'Evento automático (no editable)', budgetsTitle: 'Presupuestos mensuales', newBudget: 'Nuevo Presupuesto', editBudget: 'Editar presupuesto', budgetCategory: 'Categoría', budgetLimit: 'Límite', budgetYear: 'Año', budgetMonth: 'Mes', spent: 'Gastado', exceeded: '¡Excedido!', caution: '¡Cuidado!', noBudgets: 'No hay presupuestos. Crea uno nuevo.', goalsTitle: 'Metas de ahorro', newGoal: 'Nueva Meta', editGoal: 'Editar meta', goalName: 'Nombre de la meta', targetAmount: 'Monto objetivo', deadline: 'Fecha límite', initialSavings: 'Ahorro inicial', saved: 'Ahorrado', remaining: 'Faltan', completed: '¡Lograda! 🎉', expired: 'Vencida', daysLeft: 'días', addContribution: 'Añadir aporte', contributionAmount: 'Monto a añadir', goalAchieved: '🎉 ¡Felicidades! Has alcanzado tu meta', loansTitle: 'Préstamos', newLoan: 'Nuevo Préstamo', editLoan: 'Editar préstamo', loanName: 'Nombre/Concepto', loanAmount: 'Monto total', interestRate: 'Tasa de interés anual (%)', termMonths: 'Plazo (meses)', startDate: 'Fecha de inicio', monthlyPayment: 'Cuota mensual', remainingDebt: 'Restante', paidTotal: 'Pagado', activeLoans: 'Préstamos activos', registerPayment: 'Registrar pago', earlyPayment: 'Amortización anticipada', viewSchedule: 'Ver tabla', amortizationTable: 'Tabla de amortización', exportCSV: 'Exportar CSV', nextDue: 'Próxima cuota', daysUntilDue: 'días', simulate: 'Simular', simulation: 'Simulación', totalInterest: 'Total intereses', totalToPay: 'Total a pagar', actualTerm: 'Plazo real', workHistoryTitle: 'Historial laboral', addExperience: 'Añadir experiencia', editExperience: 'Editar experiencia', company: 'Empresa', position: 'Cargo', startDateWork: 'Fecha inicio', endDateWork: 'Fecha fin', currentlyWorking: 'Actualmente trabajo aquí', salary: 'Salario', workDescription: 'Descripción / Logros', noWork: 'No hay experiencias laborales registradas.', backupTitle: 'Backup y Restauración', exportData: 'Exportar datos', importData: 'Importar datos', backupWarning: '¡Cuidado! Los datos actuales serán reemplazados.', backupInfo: 'El backup incluye: transacciones, tarjetas, facturas, eventos, presupuestos, metas, préstamos, historial laboral, categorías y perfil de usuario.', exportSuccess: 'Backup exportado correctamente', importSuccess: 'Backup importado correctamente. La página se recargará.', invalidBackup: 'El archivo no parece ser un backup válido', profileTitle: 'Mi Perfil', changePassword: 'Nueva contraseña (dejar en blanco para no cambiar)', avatarColor: 'Color de avatar', saveChanges: 'Guardar cambios', resetDemoData: 'Restablecer datos de demostración', resetConfirm: '¿Estás seguro? Esto ELIMINARÁ todos tus datos actuales y volverá a los valores iniciales de ejemplo.', profileUpdated: 'Perfil actualizado correctamente', add: '+ Añadir', new: '+ Nuevo', close: 'Cerrar', transactionSaved: 'Transacción guardada', transactionDeleted: 'Transacción eliminada', cardSaved: 'Tarjeta guardada', cardDeleted: 'Tarjeta eliminada', invoiceSaved: 'Factura guardada', invoiceDeleted: 'Factura eliminada', invoicePaid: 'Factura pagada', eventSaved: 'Evento guardado', eventDeleted: 'Evento eliminado', budgetSaved: 'Presupuesto guardado', budgetDeleted: 'Presupuesto eliminado', goalSaved: 'Meta guardada', goalDeleted: 'Meta eliminada', contributionAdded: 'Aportación añadida', loanSaved: 'Préstamo guardado', loanDeleted: 'Préstamo eliminado', paymentRegistered: 'Pago registrado', earlyPaymentRegistered: 'Amortización registrada', loanPaid: '¡Préstamo completamente pagado!', workSaved: 'Experiencia guardada', workDeleted: 'Experiencia eliminada'
+        },
+        en: {
+          appName: 'FinManager PRO', dashboard: 'Dashboard', transactions: 'Transactions', cards: 'Cards', invoices: 'Invoices', calendar: 'Calendar', budget: 'Budgets', goals: 'Goals', loans: 'Loans', categories: 'Categories', workhistory: 'Work History', backup: 'Backup', profile: 'Profile', logout: 'Logout', login: 'Login', register: 'Register', emailPhone: 'Email or phone', password: 'Password', name: 'First name', lastname: 'Last name', email: 'Email', phone: 'Phone', companyName: 'Company name', profileType: 'Profile type', individual: 'Individual', business: 'Business', welcome: 'Welcome', loginError: 'Invalid credentials', registerSuccess: 'Registration successful', save: 'Save', cancel: 'Cancel', edit: 'Edit', delete: 'Delete', confirmDelete: 'Delete?', all: 'All', type: 'Type', date: 'Date', actions: 'Actions', clear: 'Clear', saveSuccess: 'Saved', deleteSuccess: 'Deleted', search: 'Search...', theme: 'Theme', language: 'Language', spanish: 'Spanish', english: 'English', income: 'Income', expenses: 'Expenses', net: 'Net', category: 'Category', from: 'From', to: 'To', newTransaction: 'New transaction', editTransaction: 'Edit transaction', description: 'Description', amount: 'Amount', tag: 'Tag', cardOptional: 'Card (optional)', noCard: 'No card', newCard: 'New Card', editCard: 'Edit Card', cardName: 'Card Name/Type', bank: 'Bank', cardType: 'Type', credit: 'Credit', debit: 'Debit', cardNumber: 'Number (last 4 digits)', balance: 'Current balance', creditLimit: 'Credit limit', cutDate: 'Cut-off day', paymentDate: 'Payment day', colorOptional: 'Color (optional)', cardsSummary: 'Cards Summary', totalBalance: 'Total balance', totalCreditLimit: 'Total credit limit', totalCreditDebt: 'Credit debt', newInvoice: 'New Invoice', editInvoice: 'Edit Invoice', invoiceNumber: 'Invoice #', client: 'Client', amountInvoice: 'Amount', status: 'Status', paid: 'Paid', unpaid: 'Unpaid', markAsPaid: 'Mark paid', calendarTitle: 'Financial Calendar', newEvent: 'New Event', editEvent: 'Edit Event', eventTitle: 'Title', eventDate: 'Date', eventType: 'Type', reminder: 'Reminder', paymentEvent: 'Payment', meeting: 'Meeting', other: 'Other', eventDescription: 'Description', eventColor: 'Color', autoEvent: 'Auto event (not editable)', budgetsTitle: 'Monthly Budgets', newBudget: 'New Budget', editBudget: 'Edit Budget', budgetCategory: 'Category', budgetLimit: 'Limit', budgetYear: 'Year', budgetMonth: 'Month', spent: 'Spent', exceeded: 'Exceeded!', caution: 'Caution!', noBudgets: 'No budgets. Create one.', goalsTitle: 'Savings Goals', newGoal: 'New Goal', editGoal: 'Edit Goal', goalName: 'Goal Name', targetAmount: 'Target amount', deadline: 'Deadline', initialSavings: 'Initial savings', saved: 'Saved', remaining: 'Remaining', completed: 'Achieved! 🎉', expired: 'Expired', daysLeft: 'days left', addContribution: 'Add contribution', contributionAmount: 'Amount to add', goalAchieved: '🎉 Congratulations! You achieved your goal', loansTitle: 'Loans', newLoan: 'New Loan', editLoan: 'Edit Loan', loanName: 'Loan Name', loanAmount: 'Total amount', interestRate: 'Annual interest rate (%)', termMonths: 'Term (months)', startDate: 'Start date', monthlyPayment: 'Monthly payment', remainingDebt: 'Remaining', paidTotal: 'Paid', activeLoans: 'Active loans', registerPayment: 'Register payment', earlyPayment: 'Early payment', viewSchedule: 'View schedule', amortizationTable: 'Amortization table', exportCSV: 'Export CSV', nextDue: 'Next due', daysUntilDue: 'days', simulate: 'Simulate', simulation: 'Simulation', totalInterest: 'Total interest', totalToPay: 'Total to pay', actualTerm: 'Actual term', workHistoryTitle: 'Work History', addExperience: 'Add experience', editExperience: 'Edit experience', company: 'Company', position: 'Position', startDateWork: 'Start date', endDateWork: 'End date', currentlyWorking: 'Currently working here', salary: 'Salary', workDescription: 'Description / Achievements', noWork: 'No work experiences recorded.', backupTitle: 'Backup & Restore', exportData: 'Export data', importData: 'Import data', backupWarning: 'Warning! Current data will be replaced.', backupInfo: 'Backup includes: transactions, cards, invoices, events, budgets, goals, loans, work history, categories and user profile.', exportSuccess: 'Backup exported successfully', importSuccess: 'Backup imported successfully. Page will reload.', invalidBackup: 'File does not appear to be a valid FinManager backup', profileTitle: 'My Profile', changePassword: 'New password (leave blank to keep current)', avatarColor: 'Avatar color', saveChanges: 'Save changes', resetDemoData: 'Reset demo data', resetConfirm: 'Are you sure? This will DELETE all your current data and reset to the initial sample data.', profileUpdated: 'Profile updated successfully', add: '+ Add', new: '+ New', close: 'Close', transactionSaved: 'Transaction saved', transactionDeleted: 'Transaction deleted', cardSaved: 'Card saved', cardDeleted: 'Card deleted', invoiceSaved: 'Invoice saved', invoiceDeleted: 'Invoice deleted', invoicePaid: 'Invoice marked as paid', eventSaved: 'Event saved', eventDeleted: 'Event deleted', budgetSaved: 'Budget saved', budgetDeleted: 'Budget deleted', goalSaved: 'Goal saved', goalDeleted: 'Goal deleted', contributionAdded: 'Contribution added', loanSaved: 'Loan saved', loanDeleted: 'Loan deleted', paymentRegistered: 'Payment registered', earlyPaymentRegistered: 'Early payment registered', loanPaid: 'Loan fully paid!', workSaved: 'Experience saved', workDeleted: 'Experience deleted'
+        }
+      };
+      let currentLang = localStorage.getItem('fm_lang') || 'es';
+      function t(key) { return translations[currentLang][key] || key; }
+
+      // ========================== CONFIGURACIÓN ==========================
+      const USE_REAL_API = false;
+
+      // ========================== INICIALIZAR LOCALSTORAGE ==========================
+      function initLocalStorage() {
+        if (!localStorage.getItem('fm_transactions')) {
+          localStorage.setItem('fm_transactions', JSON.stringify([
+            { id: '1', date: '2025-04-01', description: 'Nómina abril', amount: 2500, type: 'income', category: 'Salario', provider: '', budget_tag: '' },
+            { id: '2', date: '2025-04-05', description: 'Supermercado', amount: 350.75, type: 'expense', category: 'Alimentación', provider: '', budget_tag: '' },
+            { id: '3', date: '2025-04-10', description: 'Netflix', amount: 15.99, type: 'expense', category: 'Suscripciones', provider: '', budget_tag: '' }
+          ]));
+        }
+        if (!localStorage.getItem('fm_work_history')) {
+          localStorage.setItem('fm_work_history', JSON.stringify([]));
+        }
+        if (!localStorage.getItem('fm_categories')) {
+          localStorage.setItem('fm_categories', JSON.stringify({
+            income: ['Salario', 'Ventas', 'Inversiones', 'Regalos'],
+            expense: ['Alimentación', 'Transporte', 'Vivienda', 'Suscripciones', 'Ocio']
+          }));
+        }
+        if (!localStorage.getItem('fm_invoices')) {
+          localStorage.setItem('fm_invoices', JSON.stringify([
+            { id: 'inv1', number: 'INV-2025-001', client: 'Cliente A', date: '2025-04-01', amount: 1500, status: 'paid', description: 'Servicio consultoría' },
+            { id: 'inv2', number: 'INV-2025-002', client: 'Cliente B', date: '2025-04-05', amount: 750.50, status: 'unpaid', description: 'Desarrollo web' }
+          ]));
+        }
+        if (!localStorage.getItem('fm_cards')) {
+          localStorage.setItem('fm_cards', JSON.stringify([
+            { id: 'card1', name: 'Visa Oro', bank: 'BBVA', type: 'credit', number: '1234', balance: 450.75, limit: 3000, cutDate: '15', paymentDate: '5', color: '#2563eb' },
+            { id: 'card2', name: 'Débito Naranja', bank: 'Naranja', type: 'debit', number: '5678', balance: 1250.00, cutDate: '', paymentDate: '', color: '#ea580c' }
+          ]));
+        }
+        if (!localStorage.getItem('fm_events')) {
+          const today = new Date().toISOString().split('T')[0];
+          localStorage.setItem('fm_events', JSON.stringify([
+            { id: 'ev1', title: 'Revisión de gastos', date: today, type: 'reminder', description: 'Revisar presupuesto mensual', color: '#8b5cf6' }
+          ]));
+        }
+        if (!localStorage.getItem('fm_budgets')) {
+          const currentYear = new Date().getFullYear();
+          const currentMonth = new Date().getMonth() + 1;
+          localStorage.setItem('fm_budgets', JSON.stringify([
+            { id: 'budg1', category: 'Alimentación', limit: 400, year: currentYear, month: currentMonth },
+            { id: 'budg2', category: 'Suscripciones', limit: 50, year: currentYear, month: currentMonth }
+          ]));
+        }
+        if (!localStorage.getItem('fm_goals')) {
+          const today = new Date();
+          const threeMonths = new Date(today.getFullYear(), today.getMonth() + 3, today.getDate());
+          const sixMonths = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
+          localStorage.setItem('fm_goals', JSON.stringify([
+            { id: 'goal1', name: 'Vacaciones a la playa', target: 1000, saved: 350, deadline: threeMonths.toISOString().split('T')[0] },
+            { id: 'goal2', name: 'Nuevo portátil', target: 800, saved: 200, deadline: sixMonths.toISOString().split('T')[0] }
+          ]));
+        }
+        if (!localStorage.getItem('fm_loans')) {
+          const today = new Date();
+          localStorage.setItem('fm_loans', JSON.stringify([
+            { 
+              id: 'loan1', 
+              name: 'Préstamo coche', 
+              amount: 15000, 
+              interestRate: 5.5, 
+              termMonths: 48, 
+              startDate: today.toISOString().split('T')[0],
+              monthlyPayment: 348.97,
+              remaining: 15000,
+              payments: [],
+              extraPayments: []
+            }
+          ]));
+        }
+        if (!localStorage.getItem('fm_current_user')) {
+          localStorage.setItem('fm_current_user', JSON.stringify({ 
+            id: '1', 
+            name: 'Demo', 
+            lastname: 'User', 
+            email: 'demo@finmanager.com', 
+            phone: '123456789', 
+            company: 'Demo Corp', 
+            profile_type: 'individual', 
+            avatarColor: '#3b82f6' 
+          }));
+        }
+      }
+      initLocalStorage();
+
+      // ========================== API MOCK ==========================
+      async function apiCall(url, method = 'GET', body = null) {
+        if (USE_REAL_API) {
+          try {
+            const opts = { method, headers: { 'Content-Type': 'application/json' } };
+            if (body) opts.body = JSON.stringify(body);
+            const res = await fetch('/api' + url, opts);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Error');
+            return data;
+          } catch(e) { console.warn('API real falló, usando localStorage', e); }
+        }
+        // --- MOCK LOCALSTORAGE ---
+        if (url === '/me' && method === 'GET') {
+          const user = localStorage.getItem('fm_current_user');
+          if (user) return JSON.parse(user);
+          throw new Error('No logged in');
+        }
+        if (url === '/login' && method === 'POST') {
+          const { contact, password } = body;
+          if (contact && password) {
+            const user = { id: '1', name: 'Demo', lastname: 'User', email: contact, phone: contact, company: 'Demo', profile_type: 'individual' };
+            localStorage.setItem('fm_current_user', JSON.stringify(user));
+            return { success: true, user };
+          }
+          throw new Error('Credenciales inválidas');
+        }
+        if (url === '/register' && method === 'POST') {
+          const newUser = { id: Date.now().toString(), ...body };
+          localStorage.setItem('fm_current_user', JSON.stringify(newUser));
+          return { success: true };
+        }
+        if (url === '/logout' && method === 'POST') {
+          localStorage.removeItem('fm_current_user');
+          return { success: true };
+        }
+        if (url === '/companies' && method === 'GET') return [{ id: '1', name: 'Mi Empresa' }];
+        if (url === '/switch-company' && method === 'POST') return {};
+
+        // Transacciones
+        if (url === '/transactions' && method === 'GET') return JSON.parse(localStorage.getItem('fm_transactions') || '[]');
+        if (url === '/transactions' && method === 'POST') {
+          const list = JSON.parse(localStorage.getItem('fm_transactions') || '[]');
+          const newItem = { id: Date.now().toString(), ...body };
+          list.push(newItem);
+          localStorage.setItem('fm_transactions', JSON.stringify(list));
+          return newItem;
+        }
+        if (url.match(/\/transactions\/\w+/) && method === 'PUT') {
+          const id = url.split('/')[2];
+          const list = JSON.parse(localStorage.getItem('fm_transactions') || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) { list[idx] = { ...list[idx], ...body }; localStorage.setItem('fm_transactions', JSON.stringify(list)); return list[idx]; }
+          throw new Error('Not found');
+        }
+        if (url.match(/\/transactions\/\w+/) && method === 'DELETE') {
+          const id = url.split('/')[2];
+          let list = JSON.parse(localStorage.getItem('fm_transactions') || '[]');
+          list = list.filter(i => i.id !== id);
+          localStorage.setItem('fm_transactions', JSON.stringify(list));
+          return { success: true };
+        }
+
+        // Categorías
+        if (url === '/categories' && method === 'GET') return JSON.parse(localStorage.getItem('fm_categories') || '{"income":[],"expense":[]}');
+
+        // Work history
+        if (url === '/work-history' && method === 'GET') return JSON.parse(localStorage.getItem('fm_work_history') || '[]');
+        if (url === '/work-history' && method === 'POST') {
+          const list = JSON.parse(localStorage.getItem('fm_work_history') || '[]');
+          const newItem = { id: Date.now().toString(), ...body };
+          list.push(newItem);
+          localStorage.setItem('fm_work_history', JSON.stringify(list));
+          return newItem;
+        }
+        if (url.match(/\/work-history\/\w+/) && method === 'PUT') {
+          const id = url.split('/')[2];
+          const list = JSON.parse(localStorage.getItem('fm_work_history') || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) { list[idx] = { ...list[idx], ...body }; localStorage.setItem('fm_work_history', JSON.stringify(list)); return list[idx]; }
+          throw new Error('Not found');
+        }
+        if (url.match(/\/work-history\/\w+/) && method === 'DELETE') {
+          const id = url.split('/')[2];
+          let list = JSON.parse(localStorage.getItem('fm_work_history') || '[]');
+          list = list.filter(i => i.id !== id);
+          localStorage.setItem('fm_work_history', JSON.stringify(list));
+          return { success: true };
+        }
+
+        // Facturas
+        if (url === '/invoices' && method === 'GET') return JSON.parse(localStorage.getItem('fm_invoices') || '[]');
+        if (url === '/invoices' && method === 'POST') {
+          const list = JSON.parse(localStorage.getItem('fm_invoices') || '[]');
+          const newItem = { id: Date.now().toString(), ...body };
+          list.push(newItem);
+          localStorage.setItem('fm_invoices', JSON.stringify(list));
+          return newItem;
+        }
+        if (url.match(/\/invoices\/\w+/) && method === 'PUT') {
+          const id = url.split('/')[2];
+          const list = JSON.parse(localStorage.getItem('fm_invoices') || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) { list[idx] = { ...list[idx], ...body }; localStorage.setItem('fm_invoices', JSON.stringify(list)); return list[idx]; }
+          throw new Error('Not found');
+        }
+        if (url.match(/\/invoices\/\w+/) && method === 'DELETE') {
+          const id = url.split('/')[2];
+          let list = JSON.parse(localStorage.getItem('fm_invoices') || '[]');
+          list = list.filter(i => i.id !== id);
+          localStorage.setItem('fm_invoices', JSON.stringify(list));
+          return { success: true };
+        }
+
+        // Tarjetas
+        if (url === '/cards' && method === 'GET') return JSON.parse(localStorage.getItem('fm_cards') || '[]');
+        if (url === '/cards' && method === 'POST') {
+          const list = JSON.parse(localStorage.getItem('fm_cards') || '[]');
+          const newItem = { id: Date.now().toString(), ...body };
+          list.push(newItem);
+          localStorage.setItem('fm_cards', JSON.stringify(list));
+          return newItem;
+        }
+        if (url.match(/\/cards\/\w+/) && method === 'PUT') {
+          const id = url.split('/')[2];
+          const list = JSON.parse(localStorage.getItem('fm_cards') || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) { list[idx] = { ...list[idx], ...body }; localStorage.setItem('fm_cards', JSON.stringify(list)); return list[idx]; }
+          throw new Error('Not found');
+        }
+        if (url.match(/\/cards\/\w+/) && method === 'DELETE') {
+          const id = url.split('/')[2];
+          let list = JSON.parse(localStorage.getItem('fm_cards') || '[]');
+          list = list.filter(i => i.id !== id);
+          localStorage.setItem('fm_cards', JSON.stringify(list));
+          let tx = JSON.parse(localStorage.getItem('fm_transactions') || '[]');
+          tx = tx.map(t => { if (t.cardId === id) delete t.cardId; return t; });
+          localStorage.setItem('fm_transactions', JSON.stringify(tx));
+          return { success: true };
+        }
+
+        // Eventos
+        if (url === '/events' && method === 'GET') return JSON.parse(localStorage.getItem('fm_events') || '[]');
+        if (url === '/events' && method === 'POST') {
+          const list = JSON.parse(localStorage.getItem('fm_events') || '[]');
+          const newItem = { id: Date.now().toString(), ...body };
+          list.push(newItem);
+          localStorage.setItem('fm_events', JSON.stringify(list));
+          return newItem;
+        }
+        if (url.match(/\/events\/\w+/) && method === 'PUT') {
+          const id = url.split('/')[2];
+          const list = JSON.parse(localStorage.getItem('fm_events') || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) { list[idx] = { ...list[idx], ...body }; localStorage.setItem('fm_events', JSON.stringify(list)); return list[idx]; }
+          throw new Error('Not found');
+        }
+        if (url.match(/\/events\/\w+/) && method === 'DELETE') {
+          const id = url.split('/')[2];
+          let list = JSON.parse(localStorage.getItem('fm_events') || '[]');
+          list = list.filter(i => i.id !== id);
+          localStorage.setItem('fm_events', JSON.stringify(list));
+          return { success: true };
+        }
+
+        throw new Error(`Endpoint no implementado: ${url}`);
+      }
+
+      // ========================== UTILIDADES ==========================
+      let currentUser = null;
+      let currentCompanyId = null;
+      let currentPage = 'dashboard';
+      let currentTheme = localStorage.getItem('fm_theme') || 'cream';
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast toast--${type}`;
+        toast.textContent = msg;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+      function formatCurrency(amount) { return '$' + Number(amount).toFixed(2); }
+      function formatDate(dateStr) { return dateStr ? new Date(dateStr).toLocaleDateString(currentLang === 'es' ? 'es-ES' : 'en-US') : ''; }
+      function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
+      function applyTheme(theme) { document.body.className = theme; localStorage.setItem('fm_theme', theme); currentTheme = theme; }
+
+      // ========================== AUTENTICACIÓN ==========================
+      async function loadUser() {
+        try {
+          currentUser = await apiCall('/me');
+          await apiCall('/companies');
+          renderMainApp();
+        } catch(e) { renderAuthScreen(); }
+      }
+      async function login(contact, password) {
+        const data = await apiCall('/login', 'POST', { contact, password });
+        if (data.success) { currentUser = data.user; await loadUser(); showToast(`${t('welcome')} ${currentUser.name}`, 'success'); }
+      }
+      async function register(userData) {
+        await apiCall('/register', 'POST', userData);
+        showToast(t('registerSuccess'), 'success');
+        await login(userData.email, userData.password);
+      }
+      function logout() { apiCall('/logout', 'POST'); currentUser = null; renderAuthScreen(); showToast(t('logout')); }
+
+      function renderAuthScreen() {
+        document.getElementById('appRoot').innerHTML = `
+          <div class="auth-container"><div class="auth-card">
+            <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;">
+              <div class="sidebar__logo-icon" style="background:linear-gradient(135deg, #0a1a3a, #7b2cbf);">FM</div>
+              <div class="sidebar__logo-text">FinManager<span style="font-size:0.8rem;">PRO</span></div>
+            </div>
+            <div class="auth-tabs"><div class="auth-tab active" data-tab="login">${t('login')}</div><div class="auth-tab" data-tab="register">${t('register')}</div></div>
+            <div id="authFormContainer"></div>
+          </div></div>`;
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            tab.dataset.tab === 'login' ? showLoginForm() : showRegisterForm();
+          });
+        });
+        showLoginForm();
+      }
+      function showLoginForm() {
+        document.getElementById('authFormContainer').innerHTML = `<form id="loginForm"><div class="form-group"><label class="form-label">${t('emailPhone')}</label><input type="text" id="loginContact" class="form-control" required></div><div class="form-group"><label class="form-label">${t('password')}</label><input type="password" id="loginPassword" class="form-control" required></div><button type="submit" class="btn btn-primary" style="width:100%">${t('login')}</button></form>`;
+        document.getElementById('loginForm').addEventListener('submit', async (e) => { e.preventDefault(); try { await login(document.getElementById('loginContact').value.trim(), document.getElementById('loginPassword').value); } catch(err) { showToast(t('loginError'), 'danger'); } });
+      }
+      function showRegisterForm() {
+        document.getElementById('authFormContainer').innerHTML = `<form id="registerForm"><div class="form-group"><label class="form-label">${t('name')}</label><input type="text" id="regName" class="form-control" required></div><div class="form-group"><label class="form-label">${t('lastname')}</label><input type="text" id="regLastname" class="form-control"></div><div class="form-group"><label class="form-label">${t('email')}</label><input type="email" id="regEmail" class="form-control" required></div><div class="form-group"><label class="form-label">${t('phone')}</label><input type="tel" id="regPhone" class="form-control"></div><div class="form-group"><label class="form-label">${t('password')}</label><input type="password" id="regPassword" class="form-control" required></div><div class="form-group"><label class="form-label">${t('companyName')}</label><input type="text" id="companyName" class="form-control"></div><div class="form-group"><label class="form-label">${t('profileType')}</label><select id="profileType" class="form-control"><option value="individual">${t('individual')}</option><option value="business">${t('business')}</option></select></div><button type="submit" class="btn btn-primary" style="width:100%">${t('register')}</button></form>`;
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const userData = { name: document.getElementById('regName').value.trim(), lastname: document.getElementById('regLastname').value.trim(), email: document.getElementById('regEmail').value.trim(), phone: document.getElementById('regPhone').value.trim(), password: document.getElementById('regPassword').value, company_name: document.getElementById('companyName').value.trim(), profile_type: document.getElementById('profileType').value };
+          try { await register(userData); } catch(err) { showToast(err.message, 'danger'); }
+        });
+      }
+
+      // ========================== APLICACIÓN PRINCIPAL ==========================
+      function renderMainApp() {
+        const fullName = currentUser.name + ' ' + (currentUser.lastname || '');
+        const initial = currentUser.name.charAt(0);
+        const avatarUrl = currentUser.avatar || '';
+        document.getElementById('appRoot').innerHTML = `
+          <div class="app-shell">
+            <aside class="sidebar" id="sidebar"><div class="sidebar__logo"><div class="sidebar__logo-icon">FM</div><div class="sidebar__logo-text">FinManager<span style="font-size:0.7rem;">PRO</span></div></div>
+              <nav class="sidebar__nav">
+                <div class="sidebar__section-label">${t('dashboard')}</div>
+                <a href="#" class="sidebar__link active" data-page="dashboard">📊 ${t('dashboard')}</a>
+                <a href="#" class="sidebar__link" data-page="transactions">💰 ${t('transactions')}</a>
+                <a href="#" class="sidebar__link" data-page="cards">💳 ${t('cards')}</a>
+                <a href="#" class="sidebar__link" data-page="invoices">📄 ${t('invoices')}</a>
+                <a href="#" class="sidebar__link" data-page="calendar">📅 ${t('calendar')}</a>
+                <div class="sidebar__section-label">${t('budget')}</div>
+                <a href="#" class="sidebar__link" data-page="budget">🎯 ${t('budget')}</a>
+                <a href="#" class="sidebar__link" data-page="goals">🎯 ${t('goals')}</a>
+                <a href="#" class="sidebar__link" data-page="loans">💰 ${t('loans')}</a>
+                <div class="sidebar__section-label">${t('profile')}</div>
+                <a href="#" class="sidebar__link" data-page="categories">🏷️ ${t('categories')}</a>
+                <a href="#" class="sidebar__link" data-page="workhistory">📋 ${t('workhistory')}</a>
+                <a href="#" class="sidebar__link" data-page="backup">💾 ${t('backup')}</a>
+                <a href="#" class="sidebar__link" data-page="profile">👤 ${t('profile')}</a>
+              </nav>
+              <div class="sidebar__footer"><div class="sidebar__user" id="profileBtn"><div class="sidebar__avatar" style="background-image:url('${avatarUrl}');background-size:cover;background-position:center;">${!avatarUrl ? initial : ''}</div><div><div>${fullName}</div><div style="font-size:0.7rem;color:var(--text-muted);">${currentUser.email || currentUser.phone}</div></div></div></div>
+            </aside>
+            <div class="topbar"><button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button><h2 class="topbar__title" id="pageTitle">${t('dashboard')}</h2><div class="topbar__search"><span class="topbar__search-icon">🔍</span><input type="search" class="topbar__search-input" id="globalSearch" placeholder="${t('search')}"></div>
+              <div class="topbar__actions"><div class="theme-dropdown"><div class="theme-toggle" id="themeToggle">🎨 ${t('theme')}</div><div class="theme-menu" id="themeMenu"><div class="theme-option" data-theme="cream"><div class="theme-color" style="background:#f8fafc;"></div> Crema</div><div class="theme-option" data-theme="dark"><div class="theme-color" style="background:#0f172a;"></div> Oscuro</div><div class="theme-option" data-theme="blue"><div class="theme-color" style="background:#3b82f6;"></div> Azul</div><div class="theme-option" data-theme="cyan"><div class="theme-color" style="background:#06b6d4;"></div> Cian</div><div class="theme-option" data-theme="purple"><div class="theme-color" style="background:#8b5cf6;"></div> Morado</div></div></div>
+              <div class="lang-dropdown"><div class="lang-toggle" id="langToggle">🌐 ${currentLang === 'es' ? t('spanish') : t('english')}</div><div class="lang-menu" id="langMenu"><div class="lang-option" data-lang="es">🇪🇸 ${t('spanish')}</div><div class="lang-option" data-lang="en">🇬🇧 ${t('english')}</div></div></div>
+              <button class="btn btn-primary" id="newTransactionBtn">${t('new')}</button><button class="btn btn-secondary" id="logoutBtn">🚪 ${t('logout')}</button></div>
+            </div>
+            <main class="main-content"><div id="dynamicView"></div></main>
+          </div>`;
+        // Tema
+        const themeToggle = document.getElementById('themeToggle');
+        const themeMenu = document.getElementById('themeMenu');
+        if (themeToggle && themeMenu) {
+          themeToggle.addEventListener('click', (e) => { e.stopPropagation(); themeMenu.style.display = themeMenu.style.display === 'flex' ? 'none' : 'flex'; });
+          document.querySelectorAll('.theme-option').forEach(opt => opt.addEventListener('click', () => { applyTheme(opt.dataset.theme); themeMenu.style.display = 'none'; }));
+          document.addEventListener('click', (e) => { if (!themeToggle.contains(e.target) && !themeMenu.contains(e.target)) themeMenu.style.display = 'none'; });
+        }
+        // Idioma
+        const langToggle = document.getElementById('langToggle');
+        const langMenu = document.getElementById('langMenu');
+        if (langToggle && langMenu) {
+          langToggle.addEventListener('click', (e) => { e.stopPropagation(); langMenu.style.display = langMenu.style.display === 'flex' ? 'none' : 'flex'; });
+          document.querySelectorAll('.lang-option').forEach(opt => opt.addEventListener('click', () => {
+            const newLang = opt.dataset.lang;
+            if (newLang !== currentLang) {
+              currentLang = newLang;
+              localStorage.setItem('fm_lang', currentLang);
+              showToast(`Idioma cambiado a ${newLang === 'es' ? 'Español' : 'English'}`, 'success');
+              renderCurrentView();
+              if (langToggle) langToggle.textContent = `🌐 ${currentLang === 'es' ? t('spanish') : t('english')}`;
+            }
+            langMenu.style.display = 'none';
+          }));
+          document.addEventListener('click', (e) => { if (!langToggle.contains(e.target) && !langMenu.contains(e.target)) langMenu.style.display = 'none'; });
+        }
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        document.getElementById('mobileMenuToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+        document.getElementById('profileBtn').addEventListener('click', () => { currentPage = 'profile'; renderCurrentView(); });
+        document.getElementById('newTransactionBtn').addEventListener('click', () => openTransactionModal());
+        document.querySelectorAll('.sidebar__link').forEach(link => {
+          link.addEventListener('click', (e) => { e.preventDefault(); currentPage = link.dataset.page; renderCurrentView(); });
+        });
+        renderCurrentView();
+        setTimeout(() => { if (typeof checkUpcomingPayments === 'function') checkUpcomingPayments(); }, 500);
+      }
+
+      function renderCurrentView() {
+        const views = {
+          dashboard: renderDashboard,
+          transactions: renderTransactions,
+          cards: renderCards,
+          invoices: renderInvoices,
+          calendar: renderCalendar,
+          budget: renderBudgets,
+          goals: renderGoals,
+          loans: renderLoans,
+          workhistory: renderWorkHistory,
+          categories: () => document.getElementById('dynamicView').innerHTML = `<div class="stat-card"><h3>🏷️ ${t('categories')}</h3><p class="text-muted">${t('soon') || 'Próximamente'}</p></div>`,
+          backup: renderBackup,
+          profile: renderProfile
+        };
+        (views[currentPage] || views.dashboard)();
+        document.getElementById('pageTitle').textContent = t(currentPage);
+        document.querySelectorAll('.sidebar__link').forEach(l => l.classList.toggle('active', l.dataset.page === currentPage));
+      }
+
+      // ==================== DASHBOARD ====================
+      async function renderDashboard() {
+        let tx = [];
+        try { tx = await apiCall('/transactions'); } catch(e) {}
+        const income = tx.filter(t => t.type === 'income').reduce((s,t) => s + t.amount, 0);
+        const expenses = tx.filter(t => t.type === 'expense').reduce((s,t) => s + t.amount, 0);
+        const net = income - expenses;
+        document.getElementById('dynamicView').innerHTML = `
+          <div class="stats-grid"><div class="stat-card"><div class="stat-card__header"><span class="stat-card__label">${t('income')}</span><span class="stat-card__icon">📈</span></div><div class="stat-card__value">${formatCurrency(income)}</div></div>
+          <div class="stat-card"><div class="stat-card__header"><span class="stat-card__label">${t('expenses')}</span><span class="stat-card__icon">📉</span></div><div class="stat-card__value">${formatCurrency(expenses)}</div></div>
+          <div class="stat-card"><div class="stat-card__header"><span class="stat-card__label">${t('net')}</span><span class="stat-card__icon">🏦</span></div><div class="stat-card__value">${formatCurrency(net)}</div></div></div>
+          <div class="filter-panel" style="display:flex; gap:12px; margin-bottom:20px; align-items:flex-end;"><div class="form-group"><label class="form-label">${t('category')}</label><select id="filterCategory" class="form-control"><option value="all">${t('all')}</option></select></div><div class="form-group"><label class="form-label">${t('type')}</label><select id="filterType" class="form-control"><option value="all">${t('all')}</option><option value="income">${t('income')}</option><option value="expense">${t('expenses')}</option></select></div><div class="form-group"><label class="form-label">${t('from')}</label><input type="date" id="filterFrom" class="form-control"></div><div class="form-group"><label class="form-label">${t('to')}</label><input type="date" id="filterTo" class="form-control"></div><button class="btn btn-secondary" id="clearFilters">${t('clear')}</button></div>
+          <div style="margin-bottom:24px;"><canvas id="expenseChart" style="max-height:250px;"></canvas></div>
+          <div class="table-wrapper"><table class="table"><thead><tr><th>${t('date')}</th><th>${t('description')}</th><th>${t('category')}</th><th>${t('amount')}</th><th>${t('actions')}</th></tr></thead><tbody id="transactionsTbody"></tbody></table></div>`;
+        const catSelect = document.getElementById('filterCategory');
+        const categorias = [...new Set(tx.map(t=>t.category))];
+        catSelect.innerHTML = '<option value="all">' + t('all') + '</option>' + categorias.map(c => `<option value="${c}">${c}</option>`).join('');
+        const renderTabla = () => {
+          let filtered = [...tx];
+          const cat = document.getElementById('filterCategory')?.value;
+          const type = document.getElementById('filterType')?.value;
+          const from = document.getElementById('filterFrom')?.value;
+          const to = document.getElementById('filterTo')?.value;
+          if (cat && cat !== 'all') filtered = filtered.filter(t => t.category === cat);
+          if (type && type !== 'all') filtered = filtered.filter(t => t.type === type);
+          if (from) filtered = filtered.filter(t => t.date >= from);
+          if (to) filtered = filtered.filter(t => t.date <= to);
+          const tbody = document.getElementById('transactionsTbody');
+          if (!tbody) return;
+          tbody.innerHTML = filtered.slice(0,50).map(t => `<tr>
+              <td>${formatDate(t.date)}</td><td>${escapeHtml(t.description)}</td><td>${escapeHtml(t.category)}</td>
+              <td class="${t.type==='income'?'text-success':'text-danger'}">${formatCurrency(t.amount)}</td>
+              <td><button class="btn btn-sm btn-secondary editTx" data-id="${t.id}">✏️</button> <button class="btn btn-sm btn-danger deleteTx" data-id="${t.id}">🗑️</button></td>
+            </tr>`).join('') || `<tr><td colspan="5">${t('noData') || 'Sin datos'}</td></tr>`;
+          document.querySelectorAll('.editTx').forEach(btn => btn.addEventListener('click', () => openTransactionModal(btn.dataset.id)));
+          document.querySelectorAll('.deleteTx').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await apiCall(`/transactions/${btn.dataset.id}`, 'DELETE'); renderDashboard(); showToast(t('transactionDeleted'), 'danger'); } }));
+        };
+        document.getElementById('filterCategory')?.addEventListener('change', renderTabla);
+        document.getElementById('filterType')?.addEventListener('change', renderTabla);
+        document.getElementById('filterFrom')?.addEventListener('change', renderTabla);
+        document.getElementById('filterTo')?.addEventListener('change', renderTabla);
+        document.getElementById('clearFilters')?.addEventListener('click', () => {
+          document.getElementById('filterCategory').value = 'all';
+          document.getElementById('filterType').value = 'all';
+          document.getElementById('filterFrom').value = '';
+          document.getElementById('filterTo').value = '';
+          renderTabla();
+        });
+        renderTabla();
+        const canvas = document.getElementById('expenseChart');
+        if (canvas) {
+          if (window.fmChart) window.fmChart.destroy();
+          const byCat = {};
+          tx.filter(t => t.type === 'expense').forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
+          const labels = Object.keys(byCat), data = Object.values(byCat);
+          if (labels.length) window.fmChart = new Chart(canvas, { type: 'doughnut', data: { labels, datasets: [{ data, backgroundColor: ['#3b82f6','#10b981','#ef4444','#f59e0b','#8b5cf6','#06b6d4'] }] }, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
+        }
+      }
+
+      // ==================== TRANSACCIONES ====================
+      async function renderTransactions() {
+        let tx = [];
+        try { tx = await apiCall('/transactions'); } catch(e) {}
+        document.getElementById('dynamicView').innerHTML = `
+          <div><h2>💰 ${t('transactions')}</h2><p class="text-muted">${t('all')}</p></div>
+          <div class="filter-panel" style="display:flex; gap:12px; margin-bottom:20px;"><div class="form-group"><label class="form-label">${t('category')}</label><select id="filterCategoryTx" class="form-control"><option value="all">${t('all')}</option></select></div><div class="form-group"><label class="form-label">${t('type')}</label><select id="filterTypeTx" class="form-control"><option value="all">${t('all')}</option><option value="income">${t('income')}</option><option value="expense">${t('expenses')}</option></select></div><div class="form-group"><label class="form-label">${t('from')}</label><input type="date" id="filterFromTx" class="form-control"></div><div class="form-group"><label class="form-label">${t('to')}</label><input type="date" id="filterToTx" class="form-control"></div><button class="btn btn-secondary" id="clearFiltersTx">${t('clear')}</button></div>
+          <div class="table-wrapper"><table class="table"><thead><tr><th>${t('date')}</th><th>${t('description')}</th><th>${t('category')}</th><th>${t('amount')}</th><th>${t('actions')}</th></tr></thead><tbody id="transactionsTbodyTx"></tbody></table></div>`;
+        const catSelect = document.getElementById('filterCategoryTx');
+        catSelect.innerHTML = '<option value="all">' + t('all') + '</option>' + [...new Set(tx.map(t=>t.category))].map(c => `<option value="${c}">${c}</option>`).join('');
+        const renderTabla = () => {
+          let filtered = [...tx];
+          const cat = document.getElementById('filterCategoryTx')?.value;
+          const type = document.getElementById('filterTypeTx')?.value;
+          const from = document.getElementById('filterFromTx')?.value;
+          const to = document.getElementById('filterToTx')?.value;
+          if (cat && cat !== 'all') filtered = filtered.filter(t => t.category === cat);
+          if (type && type !== 'all') filtered = filtered.filter(t => t.type === type);
+          if (from) filtered = filtered.filter(t => t.date >= from);
+          if (to) filtered = filtered.filter(t => t.date <= to);
+          const tbody = document.getElementById('transactionsTbodyTx');
+          if (!tbody) return;
+          tbody.innerHTML = filtered.map(t => `</table>
+              <td>${formatDate(t.date)}</td><td>${escapeHtml(t.description)}</td><td>${escapeHtml(t.category)}</td>
+              <td class="${t.type==='income'?'text-success':'text-danger'}">${formatCurrency(t.amount)}</td>
+              <td><button class="btn btn-sm btn-secondary editTxBtn" data-id="${t.id}">✏️</button> <button class="btn btn-sm btn-danger deleteTxBtn" data-id="${t.id}">🗑️</button></td>
+            </tr>`).join('') || `<tr><td colspan="5">${t('noData') || 'Sin datos'}</td></tr>`;
+          document.querySelectorAll('.editTxBtn').forEach(btn => btn.addEventListener('click', () => openTransactionModal(btn.dataset.id)));
+          document.querySelectorAll('.deleteTxBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await apiCall(`/transactions/${btn.dataset.id}`, 'DELETE'); renderTransactions(); showToast(t('transactionDeleted'), 'danger'); } }));
+        };
+        document.getElementById('filterCategoryTx')?.addEventListener('change', renderTabla);
+        document.getElementById('filterTypeTx')?.addEventListener('change', renderTabla);
+        document.getElementById('filterFromTx')?.addEventListener('change', renderTabla);
+        document.getElementById('filterToTx')?.addEventListener('change', renderTabla);
+        document.getElementById('clearFiltersTx')?.addEventListener('click', () => {
+          document.getElementById('filterCategoryTx').value = 'all';
+          document.getElementById('filterTypeTx').value = 'all';
+          document.getElementById('filterFromTx').value = '';
+          document.getElementById('filterToTx').value = '';
+          renderTabla();
+        });
+        renderTabla();
+      }
+
+      // ==================== MODAL TRANSACCIONES ====================
+      async function openTransactionModal(editId = null) {
+        let tx = null, categories = { income: [], expense: [] };
+        try { categories = await apiCall('/categories'); } catch(e) {}
+        if (editId) { const all = await apiCall('/transactions'); tx = all.find(t => t.id == editId); }
+        let cardsList = [];
+        try { cardsList = await apiCall('/cards'); } catch(e) {}
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${tx ? t('editTransaction') : t('newTransaction')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="txForm"><div class="form-group"><label class="form-label">${t('description')}</label><input type="text" id="txDesc" class="form-control" value="${escapeHtml(tx?.description||'')}" required></div><div class="form-group"><label class="form-label">${t('amount')}</label><input type="number" step="0.01" id="txAmount" class="form-control" value="${tx?.amount||''}" required></div><div class="form-group"><label class="form-label">${t('date')}</label><input type="date" id="txDate" class="form-control" value="${tx?.date||new Date().toISOString().split('T')[0]}" required></div><div class="form-group"><label class="form-label">${t('type')}</label><select id="txType" class="form-control"><option value="income" ${tx?.type==='income'?'selected':''}>${t('income')}</option><option value="expense" ${tx?.type==='expense'?'selected':''}>${t('expenses')}</option></select></div><div class="form-group"><label class="form-label">${t('category')}</label><select id="txCategory" class="form-control"></select></div><div class="form-group"><label class="form-label">${t('cardOptional')}</label><select id="txCardId" class="form-control"><option value="">${t('noCard')}</option>${cardsList.map(c => `<option value="${c.id}" ${tx?.cardId === c.id ? 'selected' : ''}>${c.name} (${c.bank})</option>`).join('')}</select></div><div class="form-group"><label class="form-label">${t('tag')}</label><input type="text" id="txTag" class="form-control" value="${escapeHtml(tx?.budget_tag||'')}"></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveTxBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        const typeSel = document.getElementById('txType'), catSel = document.getElementById('txCategory');
+        const updateCats = () => { const list = typeSel.value === 'income' ? categories.income : categories.expense; catSel.innerHTML = list.map(c => `<option value="${c}" ${tx?.category===c?'selected':''}>${c}</option>`).join(''); };
+        typeSel.addEventListener('change', updateCats);
+        updateCats();
+        document.getElementById('saveTxBtn').addEventListener('click', async () => {
+          const newTx = { date: document.getElementById('txDate').value, description: document.getElementById('txDesc').value, amount: parseFloat(document.getElementById('txAmount').value), type: document.getElementById('txType').value, category: document.getElementById('txCategory').value, provider: '', budget_tag: document.getElementById('txTag').value, cardId: document.getElementById('txCardId').value || null };
+          try {
+            if (tx) await apiCall(`/transactions/${tx.id}`, 'PUT', newTx);
+            else await apiCall('/transactions', 'POST', newTx);
+            close(); showToast(t('transactionSaved'), 'success'); renderCurrentView();
+          } catch(e) { showToast(e.message, 'danger'); }
+        });
+      }
+
+      // ==================== TARJETAS (CRUD completo) ====================
+      let cards = [];
+      async function loadCards() { try { cards = await apiCall('/cards'); } catch(e) { cards = []; } }
+      async function saveCard(card) { if (card.id) return await apiCall(`/cards/${card.id}`, 'PUT', card); else return await apiCall('/cards', 'POST', card); }
+      async function deleteCard(id) { await apiCall(`/cards/${id}`, 'DELETE'); }
+      function formatCardNumber(num) { if (!num) return '•••• •••• •••• ••••'; return `•••• •••• •••• ${num.slice(-4)}`; }
+      async function renderCards() {
+        await loadCards();
+        document.getElementById('dynamicView').innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>💳 ${t('cards')}</h2><button class="btn btn-primary" id="newCardBtn">${t('new')}</button></div><div id="cardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;"></div><div style="margin-top:24px;"><h3>${t('cardsSummary')}</h3><div id="cardsSummary" class="stats-grid" style="grid-template-columns:repeat(3,1fr);"></div></div>`;
+        document.getElementById('newCardBtn').addEventListener('click', () => openCardModal());
+        renderCardsList();
+      }
+      function renderCardsList() {
+        const container = document.getElementById('cardsGrid');
+        if (!container) return;
+        if (cards.length === 0) container.innerHTML = '<div class="stat-card">No hay tarjetas</div>';
+        else container.innerHTML = cards.map(card => `<div class="stat-card" style="background:linear-gradient(135deg, ${card.color || '#1e293b'}, ${card.color}); color:white; border:none;"><div style="display:flex;justify-content:space-between;"><div><div style="font-size:1.5rem;">💳</div><div style="font-weight:bold;">${escapeHtml(card.name)}</div><div style="font-size:0.7rem;">${escapeHtml(card.bank)}</div></div><button class="btn btn-sm editCardBtn" data-id="${card.id}" style="background:rgba(255,255,255,0.2);color:white;">✏️</button></div><div style="margin:16px 0;font-family:monospace;">${formatCardNumber(card.number)}</div><div style="display:flex;justify-content:space-between;"><span>${t('balance')}: ${formatCurrency(card.balance)}</span>${card.type==='credit'?`<span>${t('creditLimit')}: ${formatCurrency(card.limit)}</span>`:''}</div>${card.type==='credit'?`<div style="margin-top:8px;background:rgba(255,255,255,0.2);border-radius:20px;height:4px;"><div style="width:${Math.min((card.balance/card.limit)*100,100)}%;background:white;height:4px;border-radius:20px;"></div></div>`:''}<div style="margin-top:12px;display:flex;justify-content:space-between;"><span>${t('cutDate')}: ${card.cutDate||'—'}</span><span>${t('paymentDate')}: ${card.paymentDate||'—'}</span></div><div style="margin-top:12px;"><button class="btn btn-sm btn-danger deleteCardBtn" data-id="${card.id}" style="background:rgba(255,255,255,0.2);">🗑️</button></div></div>`).join('');
+        document.querySelectorAll('.editCardBtn').forEach(btn => btn.addEventListener('click', () => openCardModal(btn.dataset.id)));
+        document.querySelectorAll('.deleteCardBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteCard(btn.dataset.id); await loadCards(); renderCardsList(); renderCardsSummary(); showToast(t('cardDeleted'), 'danger'); } }));
+        renderCardsSummary();
+      }
+      function renderCardsSummary() {
+        const container = document.getElementById('cardsSummary');
+        if (!container) return;
+        const totalCreditLimit = cards.filter(c=>c.type==='credit').reduce((s,c)=>s+(c.limit||0),0);
+        const totalCreditBalance = cards.filter(c=>c.type==='credit').reduce((s,c)=>s+(c.balance||0),0);
+        const totalDebitBalance = cards.filter(c=>c.type==='debit').reduce((s,c)=>s+(c.balance||0),0);
+        container.innerHTML = `<div class="stat-card"><div class="stat-card__value">${formatCurrency(totalCreditBalance+totalDebitBalance)}</div><div class="stat-card__label">${t('totalBalance')}</div></div><div class="stat-card"><div class="stat-card__value">${formatCurrency(totalCreditLimit)}</div><div class="stat-card__label">${t('totalCreditLimit')}</div></div><div class="stat-card"><div class="stat-card__value">${formatCurrency(totalCreditBalance)}</div><div class="stat-card__label">${t('totalCreditDebt')}</div></div>`;
+      }
+      function openCardModal(editId = null) {
+        const card = editId ? cards.find(c => c.id === editId) : null;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${card ? t('editCard') : t('newCard')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="cardForm" autocomplete="off"><div class="form-group"><label class="form-label">${t('cardName')}</label><input type="text" id="cardName" class="form-control" value="${escapeHtml(card?.name||'')}" required></div><div class="form-group"><label class="form-label">${t('bank')}</label><input type="text" id="cardBank" class="form-control" value="${escapeHtml(card?.bank||'')}" required></div><div class="form-group"><label class="form-label">${t('cardType')}</label><select id="cardType" class="form-control"><option value="credit" ${card?.type==='credit'?'selected':''}>${t('credit')}</option><option value="debit" ${card?.type==='debit'?'selected':''}>${t('debit')}</option></select></div><div class="form-group"><label class="form-label">${t('cardNumber')}</label><input type="text" id="cardNumber" class="form-control" maxlength="4" placeholder="1234" value="${card?.number?.slice(-4)||''}"></div><div class="form-group"><label class="form-label">${t('balance')}</label><input type="number" step="0.01" id="cardBalance" class="form-control" value="${card?.balance||0}" required></div><div id="creditFields" style="${card?.type==='credit'?'':'display:none'}"><div class="form-group"><label class="form-label">${t('creditLimit')}</label><input type="number" step="0.01" id="cardLimit" class="form-control" value="${card?.limit||0}"></div></div><div class="form-group"><label class="form-label">${t('cutDate')}</label><input type="number" min="1" max="31" id="cardCutDate" class="form-control" value="${card?.cutDate||''}"></div><div class="form-group"><label class="form-label">${t('paymentDate')}</label><input type="number" min="1" max="31" id="cardPaymentDate" class="form-control" value="${card?.paymentDate||''}"></div><div class="form-group"><label class="form-label">${t('colorOptional')}</label><input type="color" id="cardColor" class="form-control" value="${card?.color||'#1e293b'}"></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveCardBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        const typeSelect = document.getElementById('cardType');
+        const creditDiv = document.getElementById('creditFields');
+        typeSelect.addEventListener('change', () => creditDiv.style.display = typeSelect.value === 'credit' ? 'block' : 'none');
+        document.getElementById('saveCardBtn').addEventListener('click', async () => {
+          const cardData = { id: card?.id || null, name: document.getElementById('cardName').value, bank: document.getElementById('cardBank').value, type: document.getElementById('cardType').value, number: document.getElementById('cardNumber').value, balance: parseFloat(document.getElementById('cardBalance').value), limit: typeSelect.value === 'credit' ? parseFloat(document.getElementById('cardLimit').value) : 0, cutDate: document.getElementById('cardCutDate').value, paymentDate: document.getElementById('cardPaymentDate').value, color: document.getElementById('cardColor').value };
+          if (!cardData.name || !cardData.bank) { showToast(t('completeFields'), 'danger'); return; }
+          await saveCard(cardData);
+          close();
+          await loadCards();
+          renderCardsList();
+          showToast(card ? t('cardSaved') : t('cardSaved'), 'success');
+        });
+      }
+
+      // ==================== FACTURAS ====================
+      let invoices = [];
+      async function loadInvoices() { try { invoices = await apiCall('/invoices'); } catch(e) { invoices = []; } }
+      async function saveInvoice(inv) { if (inv.id) return await apiCall(`/invoices/${inv.id}`, 'PUT', inv); else return await apiCall('/invoices', 'POST', inv); }
+      async function deleteInvoice(id) { await apiCall(`/invoices/${id}`, 'DELETE'); }
+      function getNextInvoiceNumber() { const year = new Date().getFullYear(); const yearInvoices = invoices.filter(inv => inv.number.startsWith(`INV-${year}`)); let max = 0; yearInvoices.forEach(inv => { const num = parseInt(inv.number.split('-')[2]); if (!isNaN(num) && num > max) max = num; }); return `INV-${year}-${(max+1).toString().padStart(3,'0')}`; }
+      async function renderInvoices() {
+        await loadInvoices();
+        document.getElementById('dynamicView').innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>📄 ${t('invoices')}</h2><button class="btn btn-primary" id="newInvoiceBtn">${t('new')}</button></div><div class="filter-panel" style="display:flex;gap:12px;margin-bottom:20px;"><div class="form-group"><label class="form-label">${t('status')}</label><select id="filterStatus" class="form-control"><option value="all">${t('all')}</option><option value="paid">${t('paid')}</option><option value="unpaid">${t('unpaid')}</option></select></div><div class="form-group"><label class="form-label">${t('from')}</label><input type="date" id="filterInvFrom" class="form-control"></div><div class="form-group"><label class="form-label">${t('to')}</label><input type="date" id="filterInvTo" class="form-control"></div><button class="btn btn-secondary" id="clearInvFilters">${t('clear')}</button></div><div class="table-wrapper"><table class="table"><thead><tr><th>${t('invoiceNumber')}</th><th>${t('client')}</th><th>${t('date')}</th><th>${t('amountInvoice')}</th><th>${t('status')}</th><th>${t('description')}</th><th>${t('actions')}</th></tr></thead><tbody id="invoicesTbody"></tbody></table></div>`;
+        document.getElementById('newInvoiceBtn').addEventListener('click', () => openInvoiceModal());
+        document.getElementById('clearInvFilters')?.addEventListener('click', () => { document.getElementById('filterStatus').value = 'all'; document.getElementById('filterInvFrom').value = ''; document.getElementById('filterInvTo').value = ''; renderInvoicesList(); });
+        document.getElementById('filterStatus')?.addEventListener('change', renderInvoicesList);
+        document.getElementById('filterInvFrom')?.addEventListener('change', renderInvoicesList);
+        document.getElementById('filterInvTo')?.addEventListener('change', renderInvoicesList);
+        renderInvoicesList();
+      }
+      function renderInvoicesList() {
+        const status = document.getElementById('filterStatus')?.value || 'all';
+        const from = document.getElementById('filterInvFrom')?.value;
+        const to = document.getElementById('filterInvTo')?.value;
+        let filtered = [...invoices];
+        if (status !== 'all') filtered = filtered.filter(inv => inv.status === status);
+        if (from) filtered = filtered.filter(inv => inv.date >= from);
+        if (to) filtered = filtered.filter(inv => inv.date <= to);
+        const tbody = document.getElementById('invoicesTbody');
+        if (!tbody) return;
+        if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="7">${t('noData') || 'No hay facturas'}</td></tr>`; return; }
+        tbody.innerHTML = filtered.map(inv => `<tr>
+          <td>${escapeHtml(inv.number)}</td><td>${escapeHtml(inv.client)}</td><td>${formatDate(inv.date)}</td>
+          <td>${formatCurrency(inv.amount)}</td>
+          <td>${inv.status === 'paid' ? `<span class="text-success">${t('paid')}</span>` : `<span class="text-danger">${t('unpaid')}</span>`}</td>
+          <td>${escapeHtml(inv.description||'')}</td>
+          <td><button class="btn btn-sm btn-secondary editInvBtn" data-id="${inv.id}">✏️</button> <button class="btn btn-sm btn-danger deleteInvBtn" data-id="${inv.id}">🗑️</button> ${inv.status !== 'paid' ? `<button class="btn btn-sm btn-success markPaidBtn" data-id="${inv.id}">✅ ${t('markAsPaid')}</button>` : ''}</td>
+        </tr>`).join('');
+        document.querySelectorAll('.editInvBtn').forEach(btn => btn.addEventListener('click', () => openInvoiceModal(btn.dataset.id)));
+        document.querySelectorAll('.deleteInvBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteInvoice(btn.dataset.id); await loadInvoices(); renderInvoicesList(); showToast(t('invoiceDeleted'), 'danger'); } }));
+        document.querySelectorAll('.markPaidBtn').forEach(btn => btn.addEventListener('click', async () => { const inv = invoices.find(i => i.id === btn.dataset.id); if (inv) { inv.status = 'paid'; await saveInvoice(inv); await loadInvoices(); renderInvoicesList(); showToast(t('invoicePaid'), 'success'); } }));
+      }
+      function openInvoiceModal(editId = null) {
+        const invoice = editId ? invoices.find(i => i.id === editId) : null;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${invoice ? t('editInvoice') : t('newInvoice')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="invoiceForm"><div class="form-group"><label class="form-label">${t('invoiceNumber')}</label><input type="text" id="invNumber" class="form-control" value="${invoice ? invoice.number : getNextInvoiceNumber()}" ${invoice ? 'readonly' : ''} required></div><div class="form-group"><label class="form-label">${t('client')}</label><input type="text" id="invClient" class="form-control" value="${escapeHtml(invoice?.client||'')}" required></div><div class="form-group"><label class="form-label">${t('date')}</label><input type="date" id="invDate" class="form-control" value="${invoice?.date || new Date().toISOString().split('T')[0]}" required></div><div class="form-group"><label class="form-label">${t('amountInvoice')}</label><input type="number" step="0.01" id="invAmount" class="form-control" value="${invoice?.amount||''}" required></div><div class="form-group"><label class="form-label">${t('status')}</label><select id="invStatus" class="form-control"><option value="unpaid" ${invoice?.status==='unpaid'?'selected':''}>${t('unpaid')}</option><option value="paid" ${invoice?.status==='paid'?'selected':''}>${t('paid')}</option></select></div><div class="form-group"><label class="form-label">${t('description')}</label><textarea id="invDescription" class="form-control" rows="2">${escapeHtml(invoice?.description||'')}</textarea></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveInvBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        document.getElementById('saveInvBtn').addEventListener('click', async () => {
+          const invData = { id: invoice?.id || null, number: document.getElementById('invNumber').value, client: document.getElementById('invClient').value, date: document.getElementById('invDate').value, amount: parseFloat(document.getElementById('invAmount').value), status: document.getElementById('invStatus').value, description: document.getElementById('invDescription').value };
+          if (!invData.number || !invData.client || !invData.date || isNaN(invData.amount)) { showToast(t('completeFields'), 'danger'); return; }
+          await saveInvoice(invData);
+          close();
+          await loadInvoices();
+          renderInvoicesList();
+          showToast(invoice ? t('invoiceSaved') : t('invoiceSaved'), 'success');
+        });
+      }
+
+      // ==================== AGENDA ====================
+      let events = [];
+      let currentCalendarDate = new Date();
+      async function loadEvents() { try { events = await apiCall('/events'); } catch(e) { events = []; } }
+      async function saveEvent(event) { if (event.id) return await apiCall(`/events/${event.id}`, 'PUT', event); else return await apiCall('/events', 'POST', event); }
+      async function deleteEvent(id) { await apiCall(`/events/${id}`, 'DELETE'); }
+      function getDaysInMonth(year, month) { return new Date(year, month + 1, 0).getDate(); }
+      function getFirstDayOfMonth(year, month) { return new Date(year, month, 1).getDay(); }
+      function formatYMD(date) { return date.toISOString().split('T')[0]; }
+      async function renderCalendar() {
+        await loadEvents();
+        const invoices = await apiCall('/invoices').catch(() => []);
+        const cardsData = await apiCall('/cards').catch(() => []);
+        const year = currentCalendarDate.getFullYear();
+        const month = currentCalendarDate.getMonth();
+        const daysInMonth = getDaysInMonth(year, month);
+        const firstDay = getFirstDayOfMonth(year, month);
+        const monthNames = currentLang === 'es' ? ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'] : ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        let autoEvents = [];
+        cardsData.forEach(card => {
+          if (card.cutDate) { const cutDay = parseInt(card.cutDate); if (cutDay >= 1 && cutDay <= daysInMonth) autoEvents.push({ id: `auto_cut_${card.id}`, title: `${t('cutDate')} ${card.name}`, date: formatYMD(new Date(year, month, cutDay)), type: 'card_cut', color: '#f59e0b', description: `${t('cutDate')} ${card.bank} - ${card.name}`, isAuto: true }); }
+          if (card.paymentDate) { const payDay = parseInt(card.paymentDate); if (payDay >= 1 && payDay <= daysInMonth) autoEvents.push({ id: `auto_pay_${card.id}`, title: `${t('paymentDate')} ${card.name}`, date: formatYMD(new Date(year, month, payDay)), type: 'card_payment', color: '#10b981', description: `${t('paymentDate')} ${card.bank} - ${card.name}`, isAuto: true }); }
+        });
+        invoices.forEach(inv => { if (inv.date && inv.status !== 'paid') autoEvents.push({ id: `auto_inv_${inv.id}`, title: `${t('invoice')}: ${inv.client}`, date: inv.date, type: 'invoice', color: '#ef4444', description: `${inv.number} - ${formatCurrency(inv.amount)}`, isAuto: true }); });
+        const allEvents = [...events, ...autoEvents].filter(ev => ev.date.startsWith(`${year}-${String(month+1).padStart(2,'0')}`));
+        const eventsByDay = {};
+        allEvents.forEach(ev => { const day = parseInt(ev.date.split('-')[2]); if (!eventsByDay[day]) eventsByDay[day] = []; eventsByDay[day].push(ev); });
+        const weekdays = currentLang === 'es' ? ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'] : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        let html = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>📅 ${t('calendarTitle')}</h2><button class="btn btn-primary" id="addEventBtn">${t('newEvent')}</button></div><div style="display:flex;justify-content:space-between;margin-bottom:20px;"><button class="btn btn-secondary" id="prevMonthBtn">◀ ${monthNames[month-1]||''}</button><h3>${monthNames[month]} ${year}</h3><button class="btn btn-secondary" id="nextMonthBtn">${monthNames[month+1]||''} ▶</button></div><div class="table-wrapper"><table style="width:100%;border-collapse:collapse;text-align:center;"><thead><tr>${weekdays.map(d => `<th style="padding:12px;">${d}</th>`).join('')}</tr></thead><tbody>`;
+        let dayCounter = 1;
+        for (let row = 0; row < 6; row++) {
+          html += '<tr>';
+          for (let col = 0; col < 7; col++) {
+            if (row === 0 && col < firstDay) html += '<td style="padding:8px;border:1px solid var(--border);background:var(--bg-elevated);"></td>';
+            else if (dayCounter > daysInMonth) html += '<td style="padding:8px;border:1px solid var(--border);background:var(--bg-elevated);"></td>';
+            else {
+              const dayEvents = eventsByDay[dayCounter] || [];
+              html += `<td style="padding:8px;border:1px solid var(--border);vertical-align:top;min-width:100px;height:100px;"><div style="font-weight:bold;">${dayCounter}</div><div style="display:flex;flex-direction:column;gap:4px;">${dayEvents.map(ev => `<div style="background:${ev.color}20;border-left:3px solid ${ev.color};padding:2px 4px;border-radius:4px;font-size:0.7rem;cursor:pointer;" class="viewEventBtn" data-date="${ev.date}" data-title="${escapeHtml(ev.title)}" data-desc="${escapeHtml(ev.description||'')}" data-id="${ev.id||''}" data-auto="${ev.isAuto||false}">${ev.type==='card_cut'?'✂️':ev.type==='card_payment'?'💳':ev.type==='invoice'?'📄':'📌'} ${escapeHtml(ev.title)}</div>`).join('')}</div></td>`;
+              dayCounter++;
+            }
+          }
+          html += '</tr>';
+          if (dayCounter > daysInMonth) break;
+        }
+        html += `</tbody></table></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('prevMonthBtn').addEventListener('click', () => { currentCalendarDate = new Date(year, month-1, 1); renderCalendar(); });
+        document.getElementById('nextMonthBtn').addEventListener('click', () => { currentCalendarDate = new Date(year, month+1, 1); renderCalendar(); });
+        document.getElementById('addEventBtn').addEventListener('click', () => openEventModal());
+        document.querySelectorAll('.viewEventBtn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); const isAuto = btn.dataset.auto === 'true'; if (isAuto) showEventDetails(btn.dataset.title, btn.dataset.desc, btn.dataset.date); else openEventModal(btn.dataset.id); }));
+      }
+      function showEventDetails(title, description, date) {
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${escapeHtml(title)}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><p><strong>${t('date')}:</strong> ${formatDate(date)}</p><p><strong>${t('description')}:</strong> ${escapeHtml(description)}</p><p class="text-muted">${t('autoEvent')}</p></div><div class="modal__footer"><button class="btn btn-primary" id="closeDetailBtn">${t('close')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('closeDetailBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+      }
+      function openEventModal(editId = null) {
+        const event = editId ? events.find(e => e.id === editId) : null;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${event ? t('editEvent') : t('newEvent')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="eventForm"><div class="form-group"><label class="form-label">${t('eventTitle')}</label><input type="text" id="eventTitle" class="form-control" value="${escapeHtml(event?.title||'')}" required></div><div class="form-group"><label class="form-label">${t('date')}</label><input type="date" id="eventDate" class="form-control" value="${event?.date||formatYMD(new Date())}" required></div><div class="form-group"><label class="form-label">${t('eventType')}</label><select id="eventType" class="form-control"><option value="reminder" ${event?.type==='reminder'?'selected':''}>${t('reminder')}</option><option value="payment" ${event?.type==='payment'?'selected':''}>${t('paymentEvent')}</option><option value="meeting" ${event?.type==='meeting'?'selected':''}>${t('meeting')}</option><option value="other" ${event?.type==='other'?'selected':''}>${t('other')}</option></select></div><div class="form-group"><label class="form-label">${t('description')}</label><textarea id="eventDesc" class="form-control" rows="3">${escapeHtml(event?.description||'')}</textarea></div><div class="form-group"><label class="form-label">${t('eventColor')}</label><input type="color" id="eventColor" class="form-control" value="${event?.color||'#3b82f6'}"></div></form></div><div class="modal__footer">${event ? `<button class="btn btn-danger" id="deleteEventBtn">${t('delete')}</button>` : ''}<button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveEventBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        if (event) document.getElementById('deleteEventBtn').addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteEvent(event.id); close(); await renderCalendar(); showToast(t('eventDeleted'), 'danger'); } });
+        document.getElementById('saveEventBtn').addEventListener('click', async () => {
+          const eventData = { id: event?.id || null, title: document.getElementById('eventTitle').value, date: document.getElementById('eventDate').value, type: document.getElementById('eventType').value, description: document.getElementById('eventDesc').value, color: document.getElementById('eventColor').value };
+          if (!eventData.title || !eventData.date) { showToast(t('completeFields'), 'danger'); return; }
+          await saveEvent(eventData);
+          close(); await renderCalendar(); showToast(event ? t('eventSaved') : t('eventSaved'), 'success');
+        });
+      }
+
+      // ==================== PRESUPUESTOS ====================
+      let budgets = [];
+      async function loadBudgets() { try { const stored = localStorage.getItem('fm_budgets'); budgets = stored ? JSON.parse(stored) : []; } catch(e) { budgets = []; } }
+      async function saveBudget(budget) { if (budget.id) { const idx = budgets.findIndex(b => b.id === budget.id); if (idx !== -1) budgets[idx] = budget; } else { budget.id = Date.now().toString(); budgets.push(budget); } localStorage.setItem('fm_budgets', JSON.stringify(budgets)); return budget; }
+      async function deleteBudget(id) { budgets = budgets.filter(b => b.id !== id); localStorage.setItem('fm_budgets', JSON.stringify(budgets)); }
+      async function getActualSpent(category, year, month) {
+        let tx = []; try { tx = await apiCall('/transactions'); } catch(e) {}
+        const start = `${year}-${String(month).padStart(2,'0')}-01`;
+        const end = `${year}-${String(month).padStart(2,'0')}-${new Date(year, month, 0).getDate()}`;
+        return tx.filter(t => t.type === 'expense' && t.category === category && t.date >= start && t.date <= end).reduce((s,t) => s + t.amount, 0);
+      }
+      async function renderBudgets() {
+        await loadBudgets();
+        let categories = { expense: [] }; try { categories = await apiCall('/categories'); } catch(e) {}
+        const expenseCats = categories.expense;
+        const currentYear = new Date().getFullYear(), currentMonth = new Date().getMonth()+1;
+        const html = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>🎯 ${t('budgetsTitle')}</h2><button class="btn btn-primary" id="newBudgetBtn">${t('newBudget')}</button></div><div class="filter-panel" style="display:flex;gap:12px;margin-bottom:20px;"><div class="form-group"><label class="form-label">${t('budgetYear')}</label><select id="budgetYear" class="form-control">${Array.from({length:5},(_,i)=>currentYear-2+i).map(y=>`<option value="${y}" ${y===currentYear?'selected':''}>${y}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">${t('budgetMonth')}</label><select id="budgetMonth" class="form-control">${(currentLang==='es'?['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']:['January','February','March','April','May','June','July','August','September','October','November','December']).map((m,idx)=>`<option value="${idx+1}" ${idx+1===currentMonth?'selected':''}>${m}</option>`).join('')}</select></div><button class="btn btn-secondary" id="refreshBudgetsBtn">${t('refresh') || 'Actualizar'}</button></div><div id="budgetsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;"></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('newBudgetBtn').addEventListener('click', () => openBudgetModal(null, expenseCats));
+        document.getElementById('refreshBudgetsBtn').addEventListener('click', () => renderBudgetsList(expenseCats));
+        await renderBudgetsList(expenseCats);
+      }
+      async function renderBudgetsList(expenseCats) {
+        const year = parseInt(document.getElementById('budgetYear')?.value || new Date().getFullYear());
+        const month = parseInt(document.getElementById('budgetMonth')?.value || new Date().getMonth()+1);
+        const periodBudgets = budgets.filter(b => b.year === year && b.month === month);
+        const budgetMap = new Map(); periodBudgets.forEach(b => budgetMap.set(b.category, b));
+        const allCats = [...new Set([...expenseCats, ...budgetMap.keys()])];
+        const budgetsWithSpent = [];
+        for (const cat of allCats) {
+          const budget = budgetMap.get(cat);
+          const limit = budget ? budget.limit : 0;
+          const spent = await getActualSpent(cat, year, month);
+          const percentage = limit > 0 ? (spent / limit) * 100 : 0;
+          budgetsWithSpent.push({ category: cat, limit, spent, percentage, id: budget?.id, budget });
+        }
+        budgetsWithSpent.sort((a,b) => b.percentage - a.percentage);
+        const container = document.getElementById('budgetsGrid');
+        if (!container) return;
+        if (budgetsWithSpent.length === 0) { container.innerHTML = `<div class="stat-card">${t('noBudgets')}</div>`; return; }
+        container.innerHTML = budgetsWithSpent.map(item => {
+          let statusClass = '', statusText = '';
+          if (item.percentage >= 100) { statusClass = 'text-danger'; statusText = t('exceeded'); }
+          else if (item.percentage >= 80) { statusClass = 'text-warning'; statusText = t('caution'); }
+          const barColor = item.percentage >= 100 ? '#ef4444' : (item.percentage >= 80 ? '#f59e0b' : '#10b981');
+          return `<div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 style="font-size:1.1rem;">${escapeHtml(item.category)}</h3><div>${item.id ? `<button class="btn btn-sm btn-secondary editBudgetBtn" data-id="${item.id}">✏️</button> <button class="btn btn-sm btn-danger deleteBudgetBtn" data-id="${item.id}">🗑️</button>` : `<button class="btn btn-sm btn-primary createBudgetBtn" data-category="${escapeHtml(item.category)}">${t('add')}</button>`}</div></div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>${t('spent')}: <strong>${formatCurrency(item.spent)}</strong></span><span>${t('budgetLimit')}: <strong>${formatCurrency(item.limit)}</strong></span><span class="${statusClass}">${statusText} ${item.percentage.toFixed(0)}%</span></div><div style="background:var(--bg-elevated);border-radius:20px;height:8px;"><div style="width:${Math.min(item.percentage,100)}%;background:${barColor};height:8px;border-radius:20px;"></div></div></div>`;
+        }).join('');
+        document.querySelectorAll('.editBudgetBtn').forEach(btn => btn.addEventListener('click', () => { const id = btn.dataset.id; const budget = budgets.find(b => b.id === id); if (budget) openBudgetModal(budget, expenseCats); }));
+        document.querySelectorAll('.deleteBudgetBtn').forEach(async btn => { btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteBudget(btn.dataset.id); await renderBudgetsList(expenseCats); showToast(t('budgetDeleted'), 'danger'); } }); });
+        document.querySelectorAll('.createBudgetBtn').forEach(btn => btn.addEventListener('click', () => { const category = btn.dataset.category; const year = parseInt(document.getElementById('budgetYear').value); const month = parseInt(document.getElementById('budgetMonth').value); openBudgetModal({ category, year, month, limit: 0 }, expenseCats); }));
+        for (const item of budgetsWithSpent) { if (item.id && item.percentage >= 100) showToast(`${t('exceeded')} ${item.category}`, 'danger'); else if (item.id && item.percentage >= 80) showToast(`${t('caution')} ${item.category} (${item.percentage.toFixed(0)}%)`, 'warning'); }
+      }
+      function openBudgetModal(budget, expenseCats) {
+        const isEdit = !!budget?.id;
+        const currentYear = new Date().getFullYear(), currentMonth = new Date().getMonth()+1;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${isEdit ? t('editBudget') : t('newBudget')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="budgetForm"><div class="form-group"><label class="form-label">${t('budgetCategory')}</label><select id="budgetCategory" class="form-control" ${isEdit ? 'disabled' : 'required'}><option value="">${t('select')||'Seleccionar'}</option>${expenseCats.map(c => `<option value="${escapeHtml(c)}" ${budget?.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</select>${isEdit ? `<input type="hidden" id="budgetCategoryHidden" value="${escapeHtml(budget.category)}">` : ''}</div><div class="form-group"><label class="form-label">${t('budgetLimit')}</label><input type="number" step="0.01" id="budgetLimit" class="form-control" value="${budget?.limit || ''}" required></div><div class="form-group"><label class="form-label">${t('budgetYear')}</label><select id="budgetYearModal" class="form-control">${Array.from({length:5},(_,i)=>currentYear-2+i).map(y=>`<option value="${y}" ${(budget?.year||currentYear)===y?'selected':''}>${y}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">${t('budgetMonth')}</label><select id="budgetMonthModal" class="form-control">${(currentLang==='es'?['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']:['January','February','March','April','May','June','July','August','September','October','November','December']).map((m,idx)=>`<option value="${idx+1}" ${(budget?.month||currentMonth)===idx+1?'selected':''}>${m}</option>`).join('')}</select></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveBudgetBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        document.getElementById('saveBudgetBtn').addEventListener('click', async () => {
+          let category = document.getElementById('budgetCategory')?.value || document.getElementById('budgetCategoryHidden')?.value;
+          const limit = parseFloat(document.getElementById('budgetLimit').value);
+          const year = parseInt(document.getElementById('budgetYearModal').value);
+          const month = parseInt(document.getElementById('budgetMonthModal').value);
+          if (!category || isNaN(limit) || limit <= 0) { showToast(t('completeFields'), 'danger'); return; }
+          await saveBudget({ id: budget?.id || null, category, limit, year, month });
+          close();
+          let cats = { expense: [] }; try { cats = await apiCall('/categories'); } catch(e) {}
+          await renderBudgetsList(cats.expense);
+          showToast(isEdit ? t('budgetSaved') : t('budgetSaved'), 'success');
+        });
+      }
+
+      // ==================== METAS ====================
+      let goals = [];
+      async function loadGoals() { try { const stored = localStorage.getItem('fm_goals'); goals = stored ? JSON.parse(stored) : []; } catch(e) { goals = []; } }
+      async function saveGoal(goal) { if (goal.id) { const idx = goals.findIndex(g => g.id === goal.id); if (idx !== -1) goals[idx] = goal; } else { goal.id = Date.now().toString(); goals.push(goal); } localStorage.setItem('fm_goals', JSON.stringify(goals)); return goal; }
+      async function deleteGoal(id) { goals = goals.filter(g => g.id !== id); localStorage.setItem('fm_goals', JSON.stringify(goals)); }
+      async function addContribution(goalId, amount) { const goal = goals.find(g => g.id === goalId); if (goal) { goal.saved = (goal.saved || 0) + amount; await saveGoal(goal); return true; } return false; }
+      async function renderGoals() {
+        await loadGoals();
+        const html = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>🎯 ${t('goalsTitle')}</h2><button class="btn btn-primary" id="newGoalBtn">${t('newGoal')}</button></div><div id="goalsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:20px;"></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('newGoalBtn').addEventListener('click', () => openGoalModal());
+        renderGoalsList();
+      }
+      function renderGoalsList() {
+        const container = document.getElementById('goalsGrid');
+        if (!container) return;
+        if (goals.length === 0) { container.innerHTML = `<div class="stat-card">${t('noGoals') || 'No hay metas'}</div>`; return; }
+        container.innerHTML = goals.map(goal => {
+          const saved = goal.saved || 0, target = goal.target, percentage = (saved / target) * 100, remaining = target - saved;
+          const deadline = new Date(goal.deadline), today = new Date(), daysLeft = Math.ceil((deadline - today) / (1000*60*60*24));
+          let statusColor = '', statusText = '';
+          if (percentage >= 100) { statusColor = 'text-success'; statusText = t('completed'); }
+          else if (daysLeft < 0) { statusColor = 'text-danger'; statusText = t('expired'); }
+          else if (daysLeft <= 30) { statusColor = 'text-warning'; statusText = `${daysLeft} ${t('daysLeft')}`; }
+          else { statusText = `${t('deadline')}: ${formatDate(goal.deadline)}`; }
+          const barColor = percentage >= 100 ? '#10b981' : (percentage >= 80 ? '#f59e0b' : '#3b82f6');
+          return `<div class="stat-card"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><h3 style="font-size:1.2rem;">${escapeHtml(goal.name)}</h3><div><button class="btn btn-sm btn-secondary editGoalBtn" data-id="${goal.id}">✏️</button><button class="btn btn-sm btn-danger deleteGoalBtn" data-id="${goal.id}">🗑️</button></div></div><div><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>${t('saved')}: <strong>${formatCurrency(saved)}</strong></span><span>${t('targetAmount')}: <strong>${formatCurrency(target)}</strong></span></div><div style="background:var(--bg-elevated);border-radius:20px;height:10px;"><div style="width:${Math.min(percentage,100)}%;background:${barColor};height:10px;border-radius:20px;"></div></div><div class="text-muted" style="margin-top:8px;display:flex;justify-content:space-between;"><span>${percentage.toFixed(1)}% ${t('completed') || 'completado'}</span><span>${t('remaining')}: ${formatCurrency(remaining)}</span></div></div><div style="font-size:0.8rem;margin:12px 0;">${statusText}</div>${percentage < 100 && daysLeft >= 0 ? `<div class="form-group"><div style="display:flex;gap:8px;"><input type="number" step="0.01" id="contribution_${goal.id}" class="form-control" placeholder="${t('contributionAmount')}"><button class="btn btn-primary contributeBtn" data-id="${goal.id}">${t('addContribution')}</button></div></div>` : ''}</div>`;
+        }).join('');
+        document.querySelectorAll('.editGoalBtn').forEach(btn => btn.addEventListener('click', () => openGoalModal(goals.find(g => g.id === btn.dataset.id))));
+        document.querySelectorAll('.deleteGoalBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteGoal(btn.dataset.id); await renderGoals(); showToast(t('goalDeleted'), 'danger'); } }));
+        document.querySelectorAll('.contributeBtn').forEach(btn => btn.addEventListener('click', async () => { const id = btn.dataset.id; const input = document.getElementById(`contribution_${id}`); let amount = parseFloat(input.value); if (isNaN(amount) || amount <= 0) { showToast(t('validAmount'), 'danger'); return; } await addContribution(id, amount); await renderGoals(); showToast(`${t('contributionAdded')} ${formatCurrency(amount)}`, 'success'); const goal = goals.find(g => g.id === id); if (goal && (goal.saved||0) >= goal.target) showToast(`${t('goalAchieved')} "${goal.name}"`, 'success'); }));
+      }
+      function openGoalModal(goal = null) {
+        const isEdit = !!goal?.id;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${isEdit ? t('editGoal') : t('newGoal')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="goalForm"><div class="form-group"><label class="form-label">${t('goalName')}</label><input type="text" id="goalName" class="form-control" value="${escapeHtml(goal?.name||'')}" required></div><div class="form-group"><label class="form-label">${t('targetAmount')}</label><input type="number" step="0.01" id="goalTarget" class="form-control" value="${goal?.target||''}" required></div><div class="form-group"><label class="form-label">${t('deadline')}</label><input type="date" id="goalDeadline" class="form-control" value="${goal?.deadline||''}" required></div><div class="form-group"><label class="form-label">${t('initialSavings')}</label><input type="number" step="0.01" id="goalSaved" class="form-control" value="${goal?.saved||0}"></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveGoalBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        document.getElementById('saveGoalBtn').addEventListener('click', async () => {
+          const name = document.getElementById('goalName').value.trim();
+          const target = parseFloat(document.getElementById('goalTarget').value);
+          const deadline = document.getElementById('goalDeadline').value;
+          let saved = parseFloat(document.getElementById('goalSaved').value) || 0;
+          if (!name || isNaN(target) || target <= 0 || !deadline) { showToast(t('completeFields'), 'danger'); return; }
+          await saveGoal({ id: goal?.id || null, name, target, saved, deadline });
+          close(); await renderGoals(); showToast(isEdit ? t('goalSaved') : t('goalSaved'), 'success');
+        });
+      }
+
+      // ==================== PRÉSTAMOS PROFESIONAL ====================
+      let loans = [];
+      async function loadLoans() { try { const stored = localStorage.getItem('fm_loans'); loans = stored ? JSON.parse(stored) : []; loans.forEach(l => { if (!l.payments) l.payments = []; if (l.remaining === undefined) l.remaining = l.amount; if (!l.extraPayments) l.extraPayments = []; }); } catch(e) { loans = []; } }
+      async function saveLoan(loan) { if (loan.id) { const idx = loans.findIndex(l => l.id === loan.id); if (idx !== -1) loans[idx] = loan; } else { loan.id = Date.now().toString(); loans.push(loan); } localStorage.setItem('fm_loans', JSON.stringify(loans)); return loan; }
+      async function deleteLoan(id) { loans = loans.filter(l => l.id !== id); localStorage.setItem('fm_loans', JSON.stringify(loans)); }
+      function calculateMonthlyPayment(amount, annualRate, months) { const monthlyRate = annualRate / 100 / 12; if (monthlyRate === 0) return amount / months; return amount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1); }
+      function generateAmortizationTable(amount, annualRate, months, startDate, extraPayments = []) {
+        const monthlyRate = annualRate / 100 / 12; let balance = amount; const table = []; let currentDate = new Date(startDate);
+        for (let i = 1; i <= months && balance > 0.01; i++) {
+          const interest = balance * monthlyRate; let capital = calculateMonthlyPayment(amount, annualRate, months) - interest;
+          const extra = extraPayments.find(ep => ep.number === i); if (extra) { capital += extra.amount; }
+          if (capital > balance) capital = balance; balance -= capital;
+          table.push({ number: i, date: new Date(currentDate.getFullYear(), currentDate.getMonth() + i, currentDate.getDate()).toISOString().split('T')[0], payment: calculateMonthlyPayment(amount, annualRate, months) + (extra ? extra.amount : 0), interest, capital, extraPayment: extra ? extra.amount : 0, remaining: Math.max(0, balance) });
+          if (balance <= 0.01) break;
+        }
+        return { table, finalMonth: table.length };
+      }
+      function getNextDueDate(startDate, termMonths, paymentsMade) { const start = new Date(startDate); const paidCount = paymentsMade ? paymentsMade.length : 0; if (paidCount >= termMonths) return null; const nextDate = new Date(start.getFullYear(), start.getMonth() + paidCount + 1, start.getDate()); return nextDate.toISOString().split('T')[0]; }
+      async function registerPayment(loanId, paymentDate, paidAmount, isExtra = false) {
+        const loan = loans.find(l => l.id === loanId); if (!loan) return false;
+        if (!loan.payments) loan.payments = [];
+        loan.payments.push({ number: loan.payments.length + 1, date: paymentDate, amount: paidAmount, isExtra });
+        loan.remaining = Math.max(0, loan.remaining - paidAmount);
+        if (isExtra) { if (!loan.extraPayments) loan.extraPayments = []; loan.extraPayments.push({ number: loan.payments.length, amount: paidAmount, date: paymentDate }); }
+        await saveLoan(loan);
+        return true;
+      }
+      function simulateLoan(amount, interestRate, months, extraMonthly = 0) {
+        const monthlyPayment = calculateMonthlyPayment(amount, interestRate, months);
+        let balance = amount, totalInterest = 0, month = 0, extraTotal = 0;
+        const monthlyRate = interestRate / 100 / 12;
+        while (balance > 0.01 && month < 1200) { month++; const interest = balance * monthlyRate; let capital = monthlyPayment - interest; if (extraMonthly > 0) { capital += extraMonthly; extraTotal += extraMonthly; } if (capital > balance) capital = balance; balance -= capital; totalInterest += interest; }
+        return { monthlyPayment, totalInterest, totalPaid: amount + totalInterest, monthsActual: month, extraPaymentTotal: extraTotal };
+      }
+      function checkUpcomingPayments() { loans.forEach(loan => { if (loan.remaining <= 0) return; const nextDate = getNextDueDate(loan.startDate, loan.termMonths, loan.payments); if (nextDate) { const days = Math.ceil((new Date(nextDate) - new Date()) / (1000*60*60*24)); if (days >= 0 && days <= 7) showToast(`${t('nextDue')} "${loan.name}": ${formatDate(nextDate)} (${days} ${t('daysUntilDue')})`, 'warning'); } }); }
+      async function renderLoans() {
+        await loadLoans();
+        const html = `<div style="display:flex;justify-content:space-between;margin-bottom:24px;"><h2>💰 ${t('loansTitle')}</h2><button class="btn btn-primary" id="newLoanBtn">${t('newLoan')}</button></div><div id="loansSummary" class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px;"></div><div id="loansGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px;"></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('newLoanBtn').addEventListener('click', () => openLoanModal());
+        renderLoansSummary(); renderLoansList();
+      }
+      function renderLoansSummary() {
+        const container = document.getElementById('loansSummary'); if (!container) return;
+        const totalDebt = loans.reduce((s,l)=>s+(l.remaining||0),0);
+        const totalOriginal = loans.reduce((s,l)=>s+l.amount,0);
+        const totalPaid = totalOriginal - totalDebt;
+        const activeLoans = loans.filter(l=>(l.remaining||0)>0).length;
+        container.innerHTML = `<div class="stat-card"><div class="stat-card__value">${formatCurrency(totalDebt)}</div><div class="stat-card__label">${t('remainingDebt')}</div></div><div class="stat-card"><div class="stat-card__value">${formatCurrency(totalPaid)}</div><div class="stat-card__label">${t('paidTotal')}</div></div><div class="stat-card"><div class="stat-card__value">${activeLoans}</div><div class="stat-card__label">${t('activeLoans')}</div></div>`;
+      }
+      function renderLoansList() {
+        const container = document.getElementById('loansGrid'); if (!container) return;
+        if (loans.length === 0) { container.innerHTML = `<div class="stat-card">${t('noLoans') || 'No hay préstamos'}</div>`; return; }
+        container.innerHTML = loans.map(loan => {
+          const progress = ((loan.amount - loan.remaining) / loan.amount) * 100;
+          const nextDue = getNextDueDate(loan.startDate, loan.termMonths, loan.payments);
+          const daysLeft = nextDue ? Math.ceil((new Date(nextDue) - new Date()) / (1000*60*60*24)) : null;
+          const isPaid = loan.remaining <= 0;
+          return `<div class="stat-card"><div><div style="display:flex;justify-content:space-between;"><h3>${escapeHtml(loan.name)}</h3><div><button class="btn btn-sm btn-secondary editLoanBtn" data-id="${loan.id}">✏️</button><button class="btn btn-sm btn-danger deleteLoanBtn" data-id="${loan.id}">🗑️</button></div></div><div><div>${t('loanAmount')}: ${formatCurrency(loan.amount)}</div><div>${t('interestRate')}: ${loan.interestRate}%</div><div>${t('termMonths')}: ${loan.termMonths}</div><div>${t('monthlyPayment')}: ${formatCurrency(loan.monthlyPayment)}</div><div>${t('remainingDebt')}: ${formatCurrency(loan.remaining)}</div><div style="background:var(--bg-elevated);border-radius:20px;height:8px;margin:10px 0;"><div style="width:${progress}%;background:#3b82f6;height:8px;border-radius:20px;"></div></div>${!isPaid ? `<div>${t('nextDue')}: ${nextDue ? formatDate(nextDue) : '—'} ${daysLeft !== null && daysLeft <= 7 && daysLeft>=0 ? `<span class="text-danger">(${daysLeft} ${t('daysUntilDue')})</span>` : ''}</div><div style="display:flex;gap:8px;margin:12px 0;"><button class="btn btn-primary btn-sm payLoanBtn" data-id="${loan.id}">${t('registerPayment')}</button><button class="btn btn-secondary btn-sm earlyPaymentBtn" data-id="${loan.id}">${t('earlyPayment')}</button><button class="btn btn-secondary btn-sm viewScheduleBtn" data-id="${loan.id}">${t('viewSchedule')}</button></div>` : `<div class="text-success">✓ ${t('paid')}</div><button class="btn btn-secondary btn-sm viewScheduleBtn" data-id="${loan.id}">${t('viewSchedule')}</button>`}<canvas id="chart_${loan.id}" style="height:150px;margin-top:12px;"></canvas></div></div>`;
+        }).join('');
+        document.querySelectorAll('.editLoanBtn').forEach(btn => btn.addEventListener('click', () => openLoanModal(loans.find(l=>l.id===btn.dataset.id))));
+        document.querySelectorAll('.deleteLoanBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteLoan(btn.dataset.id); await renderLoans(); showToast(t('loanDeleted'), 'danger'); } }));
+        document.querySelectorAll('.payLoanBtn').forEach(btn => btn.addEventListener('click', () => openPaymentModal(btn.dataset.id, false)));
+        document.querySelectorAll('.earlyPaymentBtn').forEach(btn => btn.addEventListener('click', () => openPaymentModal(btn.dataset.id, true)));
+        document.querySelectorAll('.viewScheduleBtn').forEach(btn => btn.addEventListener('click', () => showAmortizationTable(btn.dataset.id)));
+        loans.forEach(loan => { const canvas = document.getElementById(`chart_${loan.id}`); if (canvas && loan.amount) { if (window[`chart_${loan.id}`]) window[`chart_${loan.id}`].destroy(); const { table } = generateAmortizationTable(loan.amount, loan.interestRate, loan.termMonths, loan.startDate, loan.extraPayments||[]); const labels = table.map(r=>`${t('month') || 'Mes'} ${r.number}`); const data = table.map(r=>r.remaining); window[`chart_${loan.id}`] = new Chart(canvas, { type: 'line', data: { labels, datasets: [{ label: t('remainingDebt'), data, borderColor: '#3b82f6', fill: false }] }, options: { responsive: true } }); } });
+      }
+      function openLoanModal(loan = null) {
+        const isEdit = !!loan?.id;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${isEdit ? t('editLoan') : t('newLoan')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="loanForm"><div class="form-group"><label>${t('loanName')}</label><input type="text" id="loanName" class="form-control" value="${escapeHtml(loan?.name||'')}" required></div><div class="form-group"><label>${t('loanAmount')}</label><input type="number" step="0.01" id="loanAmount" class="form-control" value="${loan?.amount||''}" required></div><div class="form-group"><label>${t('interestRate')}</label><input type="number" step="any" id="loanInterest" class="form-control" value="${loan?.interestRate||''}" required></div><div class="form-group"><label>${t('termMonths')}</label><input type="number" id="loanTerm" class="form-control" value="${loan?.termMonths||''}" required></div><div class="form-group"><label>${t('startDate')}</label><input type="date" id="loanStartDate" class="form-control" value="${loan?.startDate||new Date().toISOString().split('T')[0]}" required></div><div class="form-group"><label><input type="checkbox" id="simulateCheckbox"> ${t('simulate')}</label></div><div id="simulationResult" style="background:var(--bg-elevated);padding:10px;border-radius:12px;display:none;"></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveLoanBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        const simCheck = document.getElementById('simulateCheckbox');
+        const simDiv = document.getElementById('simulationResult');
+        simCheck?.addEventListener('change', () => { if (simCheck.checked) { const amount = parseFloat(document.getElementById('loanAmount').value); const rate = parseFloat(document.getElementById('loanInterest').value); const term = parseInt(document.getElementById('loanTerm').value); if (!isNaN(amount) && !isNaN(rate) && !isNaN(term)) { const sim = simulateLoan(amount, rate, term); simDiv.innerHTML = `<strong>${t('simulation')}:</strong><br>${t('monthlyPayment')}: ${formatCurrency(sim.monthlyPayment)}<br>${t('totalInterest')}: ${formatCurrency(sim.totalInterest)}<br>${t('totalToPay')}: ${formatCurrency(sim.totalPaid)}<br>${t('actualTerm')}: ${sim.monthsActual} ${t('months') || 'meses'}`; simDiv.style.display = 'block'; } else { simDiv.innerHTML = t('completeFields'); simDiv.style.display = 'block'; } } else simDiv.style.display = 'none'; });
+        document.getElementById('saveLoanBtn').addEventListener('click', async () => {
+          const name = document.getElementById('loanName').value.trim();
+          const amount = parseFloat(document.getElementById('loanAmount').value);
+          const rate = parseFloat(document.getElementById('loanInterest').value);
+          const term = parseInt(document.getElementById('loanTerm').value);
+          const startDate = document.getElementById('loanStartDate').value;
+          if (!name || isNaN(amount) || amount<=0 || isNaN(rate) || rate<0 || isNaN(term) || term<=0 || !startDate) { showToast(t('completeFields'), 'danger'); return; }
+          const monthlyPayment = calculateMonthlyPayment(amount, rate, term);
+          await saveLoan({ id: loan?.id||null, name, amount, interestRate: rate, termMonths: term, startDate, monthlyPayment, remaining: amount, payments: loan?.payments||[], extraPayments: loan?.extraPayments||[] });
+          close(); await renderLoans(); showToast(isEdit ? t('loanSaved') : t('loanSaved'), 'success');
+        });
+      }
+      function openPaymentModal(loanId, isExtra) {
+        const loan = loans.find(l=>l.id===loanId); if (!loan) return;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${isExtra ? t('earlyPayment') : t('registerPayment')} - ${escapeHtml(loan.name)}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form><div class="form-group"><label>${t('date')}</label><input type="date" id="paymentDate" class="form-control" value="${new Date().toISOString().split('T')[0]}" required></div><div class="form-group"><label>${t('amount')}</label><input type="number" step="0.01" id="paymentAmount" class="form-control" value="${isExtra ? '' : loan.monthlyPayment}" required></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="savePaymentBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        document.getElementById('savePaymentBtn').addEventListener('click', async () => {
+          const date = document.getElementById('paymentDate').value;
+          let amount = parseFloat(document.getElementById('paymentAmount').value);
+          if (!date || isNaN(amount) || amount<=0) { showToast(t('completeFields'), 'danger'); return; }
+          if (amount > loan.remaining) amount = loan.remaining;
+          await registerPayment(loanId, date, amount, isExtra);
+          close(); await renderLoans(); showToast(`${isExtra ? t('earlyPaymentRegistered') : t('paymentRegistered')} ${formatCurrency(amount)}`, 'success');
+          if (loan.remaining - amount <= 0) showToast(`${t('loanPaid')} "${loan.name}"`, 'success');
+        });
+      }
+      function showAmortizationTable(loanId) {
+        const loan = loans.find(l=>l.id===loanId); if (!loan) return;
+        const { table, finalMonth } = generateAmortizationTable(loan.amount, loan.interestRate, loan.termMonths, loan.startDate, loan.extraPayments||[]);
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal" style="max-width:90%;width:1000px;"><div class="modal__header"><h3>${t('amortizationTable')} - ${escapeHtml(loan.name)}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body" style="max-height:60vh;overflow-y:auto;"><button id="exportCSVBtn" class="btn btn-sm btn-secondary" style="margin-bottom:12px;">📎 ${t('exportCSV')}</button><table class="table"><thead><tr><th>#</th><th>${t('date')}</th><th>${t('payment')}</th><th>${t('interest')}</th><th>${t('capital')}</th><th>${t('extra')}</th><th>${t('remaining')}</th></tr></thead><tbody>${table.map(row=>`<tr><td>${row.number}</td><td>${formatDate(row.date)}</td><td>${formatCurrency(row.payment)}</td><td>${formatCurrency(row.interest)}</td><td>${formatCurrency(row.capital)}</td><td>${formatCurrency(row.extraPayment)}</td><td>${formatCurrency(row.remaining)}</td></tr>`).join('')}</tbody></table><p class="text-muted">${t('actualTerm')}: ${finalMonth} ${t('months')} (${t('original')}: ${loan.termMonths})</p></div><div class="modal__footer"><button class="btn btn-secondary" id="closeDetailBtn">${t('close')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('closeDetailBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        document.getElementById('exportCSVBtn').addEventListener('click', () => { const headers = ['#',t('date'),t('payment'),t('interest'),t('capital'),t('extra'),t('remaining')]; const rows = table.map(r=>[r.number,r.date,r.payment,r.interest,r.capital,r.extraPayment,r.remaining]); const csv = [headers,...rows].map(row=>row.join(',')).join('\n'); const blob = new Blob([csv],{type:'text/csv'}); const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`amortizacion_${loan.name.replace(/ /g,'_')}.csv`; a.click(); URL.revokeObjectURL(a.href); showToast(t('exportSuccess'),'success'); });
+      }
+
+      // ==================== HISTORIAL LABORAL ====================
+      let workHistory = [];
+      async function loadWorkHistory() { try { workHistory = await apiCall('/work-history'); } catch(e) { workHistory = []; } }
+      async function saveWorkEntry(entry) { if (entry.id) { const idx = workHistory.findIndex(w => w.id === entry.id); if (idx !== -1) workHistory[idx] = entry; } else { entry.id = Date.now().toString(); workHistory.push(entry); } localStorage.setItem('fm_work_history', JSON.stringify(workHistory)); return entry; }
+      async function deleteWorkEntry(id) { workHistory = workHistory.filter(w => w.id !== id); localStorage.setItem('fm_work_history', JSON.stringify(workHistory)); }
+      function renderWorkHistory() {
+        loadWorkHistory().then(() => {
+          document.getElementById('dynamicView').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;"><h2>📋 ${t('workHistoryTitle')}</h2><button class="btn btn-primary" id="addWorkBtn">${t('addExperience')}</button></div><div id="workHistoryList"></div>`;
+          document.getElementById('addWorkBtn').addEventListener('click', () => openWorkModal());
+          renderWorkList();
+        });
+      }
+      function renderWorkList() {
+        const container = document.getElementById('workHistoryList');
+        if (!container) return;
+        if (!workHistory.length) { container.innerHTML = `<div class="stat-card">${t('noWork')}</div>`; return; }
+        container.innerHTML = workHistory.map(w => `<div class="work-card"><div class="work-card__header"><div><div class="work-card__title">${escapeHtml(w.position)}</div><div class="work-card__company">${escapeHtml(w.company)}</div></div><div><button class="btn btn-sm btn-secondary editWorkBtn" data-id="${w.id}">✏️</button><button class="btn btn-sm btn-danger deleteWorkBtn" data-id="${w.id}">🗑️</button></div></div><div class="work-card__date">${formatDate(w.start_date)} — ${w.currently_working ? t('currentlyWorking') : formatDate(w.end_date)}</div>${w.salary ? `<div class="work-card__salary"><span class="text-muted">${t('salary')}:</span> ${formatCurrency(w.salary)}</div>` : ''}${w.description ? `<div class="work-card__description"><span class="text-muted">${t('description')}:</span> ${escapeHtml(w.description)}</div>` : ''}</div>`).join('');
+        document.querySelectorAll('.editWorkBtn').forEach(btn => btn.addEventListener('click', () => openWorkModal(btn.dataset.id)));
+        document.querySelectorAll('.deleteWorkBtn').forEach(btn => btn.addEventListener('click', async () => { if (confirm(t('confirmDelete'))) { await deleteWorkEntry(btn.dataset.id); renderWorkHistory(); showToast(t('workDeleted'), 'danger'); } }));
+      }
+      function openWorkModal(editId = null) {
+        const entry = editId ? workHistory.find(w => w.id == editId) : null;
+        const modalHTML = `<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal__header"><h3>${entry ? t('editExperience') : t('addExperience')}</h3><button class="modal__close" id="closeModalBtn">&times;</button></div><div class="modal__body"><form id="workForm"><div class="form-group"><label class="form-label">${t('company')} *</label><input type="text" id="workCompany" class="form-control" value="${escapeHtml(entry?.company||'')}" required></div><div class="form-group"><label class="form-label">${t('position')} *</label><input type="text" id="workPosition" class="form-control" value="${escapeHtml(entry?.position||'')}" required></div><div class="form-group"><label class="form-label">${t('startDateWork')} *</label><input type="date" id="workStart" class="form-control" value="${entry?.start_date||''}" required></div><div class="form-group"><label class="form-label">${t('endDateWork')}</label><input type="date" id="workEnd" class="form-control" value="${entry?.end_date||''}" ${entry?.currently_working ? 'disabled' : ''}></div><div class="form-group"><label><input type="checkbox" id="workCurrent" ${entry?.currently_working ? 'checked' : ''}> ${t('currentlyWorking')}</label></div><div class="form-group"><label class="form-label">${t('salary')}</label><input type="number" step="0.01" id="workSalary" class="form-control" value="${entry?.salary||''}"></div><div class="form-group"><label class="form-label">${t('workDescription')}</label><textarea id="workDescription" class="form-control" rows="3">${escapeHtml(entry?.description||'')}</textarea></div></form></div><div class="modal__footer"><button class="btn btn-secondary" id="cancelModalBtn">${t('cancel')}</button><button class="btn btn-primary" id="saveWorkBtn">${t('save')}</button></div></div></div>`;
+        document.getElementById('modalContainer').innerHTML = modalHTML;
+        const close = () => document.getElementById('modalContainer').innerHTML = '';
+        document.getElementById('closeModalBtn').addEventListener('click', close);
+        document.getElementById('cancelModalBtn').addEventListener('click', close);
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+        const currentCheck = document.getElementById('workCurrent');
+        const endDateField = document.getElementById('workEnd');
+        currentCheck.addEventListener('change', () => { endDateField.disabled = currentCheck.checked; if (currentCheck.checked) endDateField.value = ''; });
+        document.getElementById('saveWorkBtn').addEventListener('click', async () => {
+          const company = document.getElementById('workCompany').value.trim();
+          const position = document.getElementById('workPosition').value.trim();
+          const start_date = document.getElementById('workStart').value;
+          const end_date = currentCheck.checked ? null : document.getElementById('workEnd').value;
+          const currently_working = currentCheck.checked;
+          const salary = parseFloat(document.getElementById('workSalary').value) || 0;
+          const description = document.getElementById('workDescription').value.trim();
+          if (!company || !position || !start_date) { showToast(t('completeFields'), 'danger'); return; }
+          await saveWorkEntry({ id: entry?.id || null, company, position, start_date, end_date, currently_working, salary, description });
+          close();
+          renderWorkHistory();
+          showToast(entry ? t('workSaved') : t('workSaved'), 'success');
+        });
+      }
+
+      // ==================== BACKUP ====================
+      function getAllData() {
+        return {
+          version: '1.0', exportDate: new Date().toISOString(),
+          transactions: JSON.parse(localStorage.getItem('fm_transactions') || '[]'),
+          work_history: JSON.parse(localStorage.getItem('fm_work_history') || '[]'),
+          categories: JSON.parse(localStorage.getItem('fm_categories') || '{"income":[],"expense":[]}'),
+          invoices: JSON.parse(localStorage.getItem('fm_invoices') || '[]'),
+          cards: JSON.parse(localStorage.getItem('fm_cards') || '[]'),
+          events: JSON.parse(localStorage.getItem('fm_events') || '[]'),
+          budgets: JSON.parse(localStorage.getItem('fm_budgets') || '[]'),
+          goals: JSON.parse(localStorage.getItem('fm_goals') || '[]'),
+          loans: JSON.parse(localStorage.getItem('fm_loans') || '[]'),
+          user: JSON.parse(localStorage.getItem('fm_current_user') || '{}')
+        };
+      }
+      function importAllData(data) {
+        if (!data) return false;
+        try {
+          if (data.transactions) localStorage.setItem('fm_transactions', JSON.stringify(data.transactions));
+          if (data.work_history) localStorage.setItem('fm_work_history', JSON.stringify(data.work_history));
+          if (data.categories) localStorage.setItem('fm_categories', JSON.stringify(data.categories));
+          if (data.invoices) localStorage.setItem('fm_invoices', JSON.stringify(data.invoices));
+          if (data.cards) localStorage.setItem('fm_cards', JSON.stringify(data.cards));
+          if (data.events) localStorage.setItem('fm_events', JSON.stringify(data.events));
+          if (data.budgets) localStorage.setItem('fm_budgets', JSON.stringify(data.budgets));
+          if (data.goals) localStorage.setItem('fm_goals', JSON.stringify(data.goals));
+          if (data.loans) localStorage.setItem('fm_loans', JSON.stringify(data.loans));
+          if (data.user) localStorage.setItem('fm_current_user', JSON.stringify(data.user));
+          return true;
+        } catch(e) { return false; }
+      }
+      function exportBackup() {
+        const data = getAllData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `finmanager_backup_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(t('exportSuccess'), 'success');
+      }
+      function importBackup(file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (!data.transactions && !data.cards && !data.invoices) { showToast(t('invalidBackup'), 'danger'); return; }
+            if (importAllData(data)) { showToast(t('importSuccess'), 'success'); setTimeout(() => location.reload(), 1500); }
+            else showToast('Error al importar', 'danger');
+          } catch(err) { showToast(t('invalidBackup'), 'danger'); }
+        };
+        reader.readAsText(file);
+      }
+      async function renderBackup() {
+        const data = getAllData();
+        const stats = { transactions: data.transactions.length, cards: data.cards.length, invoices: data.invoices.length, events: data.events.length, budgets: data.budgets.length, goals: data.goals.length, loans: data.loans.length, work: data.work_history.length };
+        const html = `<div style="max-width:800px;margin:0 auto;"><h2>💾 ${t('backupTitle')}</h2><div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px;">${Object.entries(stats).map(([k,v]) => `<div class="stat-card"><div class="stat-card__value">${v}</div><div class="stat-card__label">${t(k)}</div></div>`).join('')}</div><div class="stat-card"><h3>📤 ${t('exportData')}</h3><p>${t('exportDesc') || 'Guarda una copia de seguridad'}</p><button class="btn btn-primary" id="exportBackupBtn">📥 ${t('exportData')}</button></div><div class="stat-card"><h3>📥 ${t('importData')}</h3><p>${t('backupWarning')}</p><input type="file" id="importFileInput" accept=".json" class="form-control" style="margin-bottom:12px;"><button class="btn btn-secondary" id="importBackupBtn">🔄 ${t('importData')}</button></div><div class="stat-card"><p class="text-muted">${t('backupInfo')}</p></div></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('exportBackupBtn').addEventListener('click', exportBackup);
+        document.getElementById('importBackupBtn').addEventListener('click', () => { const file = document.getElementById('importFileInput').files[0]; if (file) importBackup(file); else showToast('Selecciona un archivo', 'warning'); });
+      }
+
+      // ==================== PERFIL EDITABLE ====================
+      async function renderProfile() {
+        if (!currentUser) await loadUser();
+        const user = currentUser || {};
+        const html = `<div style="max-width:600px;margin:0 auto;"><div class="stat-card"><h2>👤 ${t('profileTitle')}</h2><form id="profileForm"><div class="form-group"><label class="form-label">${t('name')}</label><input type="text" id="profileName" class="form-control" value="${escapeHtml(user.name||'')}" required></div><div class="form-group"><label class="form-label">${t('lastname')}</label><input type="text" id="profileLastname" class="form-control" value="${escapeHtml(user.lastname||'')}"></div><div class="form-group"><label class="form-label">${t('email')}</label><input type="email" id="profileEmail" class="form-control" value="${escapeHtml(user.email||'')}" required></div><div class="form-group"><label class="form-label">${t('phone')}</label><input type="tel" id="profilePhone" class="form-control" value="${escapeHtml(user.phone||'')}"></div><div class="form-group"><label class="form-label">${t('changePassword')}</label><input type="password" id="profilePassword" class="form-control" placeholder="********"></div><div class="form-group"><label class="form-label">${t('avatarColor')}</label><input type="color" id="profileAvatarColor" class="form-control" value="${user.avatarColor||'#3b82f6'}"></div><div class="modal__footer" style="padding:0;margin-top:20px;"><button type="submit" class="btn btn-primary">${t('saveChanges')}</button></div></form><hr><button id="resetDemoDataBtn" class="btn btn-danger">${t('resetDemoData')}</button><p class="text-muted">${t('resetConfirm')}</p></div></div>`;
+        document.getElementById('dynamicView').innerHTML = html;
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const updatedUser = { id: user.id, name: document.getElementById('profileName').value.trim(), lastname: document.getElementById('profileLastname').value.trim(), email: document.getElementById('profileEmail').value.trim(), phone: document.getElementById('profilePhone').value.trim(), avatarColor: document.getElementById('profileAvatarColor').value, profile_type: user.profile_type || 'individual', company: user.company || '' };
+          const newPassword = document.getElementById('profilePassword').value;
+          if (newPassword) updatedUser.password = newPassword;
+          localStorage.setItem('fm_current_user', JSON.stringify(updatedUser));
+          Object.assign(currentUser, updatedUser);
+          showToast(t('profileUpdated'), 'success');
+          renderMainApp();
+        });
+        document.getElementById('resetDemoDataBtn').addEventListener('click', () => { if (confirm(t('resetConfirm'))) { const keys = ['fm_transactions','fm_work_history','fm_categories','fm_invoices','fm_cards','fm_events','fm_budgets','fm_goals','fm_loans','fm_current_user']; keys.forEach(k=>localStorage.removeItem(k)); initLocalStorage(); showToast('Datos restablecidos. Recargando...', 'success'); setTimeout(()=>location.reload(),1500); } });
+      }
+
+      // ========================== INICIO ==========================
+      applyTheme(currentTheme);
+      loadUser();
+    })();
+  </script>
+</body>
+</html>

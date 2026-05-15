@@ -1,0 +1,8 @@
+flask
+flask-login
+werkzeug
+torch
+numpy
+authlib
+requests
+gunicorn
